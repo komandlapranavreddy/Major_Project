@@ -31,23 +31,11 @@ useful and currently unaddressed together:
   for conflict detection; smaller splits for explanation and reference-retrieval
   subtasks). Negative examples are real dismissed-claim pairs, not random pairing —
   worth copying that design choice if we build a contract analog.
-  **No contract-domain cross-document contradiction dataset exists.** Confirmed via
-  search (2026-09-26) — this is a genuine, currently-open gap.
+  The September search did not identify a suitable public amendment-conflict benchmark. Later work inspected in the November review includes real master agreements and amendments in an internal dataset. Public availability, aligned contracts and labels need separate verification.
 
 ## Building the cross-document dataset cheaply
 
-ContractNLI applies the same 17 fixed hypotheses independently across 607 NDAs. For a
-given hypothesis H, different contracts get different ground-truth labels (Entailment /
-Contradiction / NotMentioned). Any two contracts where H is labeled Entailment in one and
-Contradiction in the other are, by construction, taking opposing positions on the same
-clause type — a free cross-document contradiction pair, no new annotation required.
-Caveat: this captures "two unrelated contracts disagree," not the more realistic
-"contract + its own amendment now contradicts it" case. For that flavor, either (a)
-LLM-generate a synthetic contradicting amendment per contract and spot-check by hand
-(same approach CLAUSE and LegalWiz already use for perturbations), or (b) hand-pull a
-small real gold set from SEC EDGAR contract families (MSA + amendments + SOWs filed as
-separate documents for the same deal) for a credible test set, training on the synthetic/
-derived data.
+Opposite ContractNLI labels establish that unrelated agreements give different answers to the same question. They can support an exploratory term-comparison task. Verifying a conflict between agreements governing the same transaction requires linked documents, their applicable parties, dates and precedence, plus independent review of the interpretation. A valid amendment may intentionally supersede the original provision. Synthetic edits should be identified as synthetic. [Master-agreement and amendment study](https://aclanthology.org/2024.nllp-1.11/)
 
 ## Architecture
 
@@ -63,17 +51,6 @@ related documents) and merges hits from all three into a single report, e.g.: "t
 clause conflicts with Section 12 (same document)" + "conflicts with Contract B's
 equivalent clause (cross-document)" + "contradicts hypothesis H."
 
-## Why this is a genuine gap, not a manufactured one
+## Evidence needed before pursuing this extension
 
-Each of the three layers individually has prior art (ContractNLI/LegalWiz for layer 1,
-CLAUSE for layer 2, Clash-of-Leges for layer 3 — different domain). Nobody combines all
-three into one system for contracts, let alone runs it through a confidence-gated triage
-layer with calibration checking like the conference paper does for layer 1 alone. That
-unification is the contribution.
-
-## Sequencing
-
-Do not start this before the conference paper (Configs A/B/C + calibration, layer 1 only)
-is finished — the model architecture and calibration methodology this extension reuses
-don't exist yet. This is next-phase work, scoped for the journal paper per the
-publication-target section in `literature_review.md` and `CLAUDE.md`.
+Layer-specific precedents do not establish that combining them is a new research contribution. An amendment study needs a separate, scoped prior-art search, a genuine linked corpus and adjudicated cases. The student-budget priority is the fixed-verdict citation experiment in the [current literature review](../literature_review.md). Multi-document comparison remains a future option.

@@ -66,7 +66,7 @@ export function PipelineVisual() {
       <div className="relative space-y-3 overflow-hidden text-sm leading-relaxed text-muted-foreground">
         {phase === "parse" && (
           <motion.div
-            className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-cyan-400/10 to-transparent blur-[2px]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-emerald-400/10 to-transparent blur-[2px]"
             animate={{ y: ["-20%", "220%"] }}
             transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
           />
@@ -135,7 +135,7 @@ export function PipelineVisual() {
               transition={{ duration: 0.3 }}
               className="flex items-center gap-3 rounded-2xl border border-border bg-secondary/60 p-4"
             >
-              <Search className="h-5 w-5 shrink-0 animate-pulse text-cyan-500" />
+              <Search className="h-5 w-5 shrink-0 animate-pulse text-primary" />
               <div>
                 <p className="text-sm font-semibold">Retrieving relevant evidence…</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
@@ -258,7 +258,7 @@ export function PipelineVisual() {
       </div>
 
       {/* Ambient glow behind the panel */}
-      <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-500/20 via-fuchsia-500/10 to-cyan-400/10 blur-2xl" />
+      <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[2.5rem] bg-gradient-to-br from-emerald-700/20 via-stone-500/10 to-emerald-900/10 blur-2xl" />
     </div>
   );
 }

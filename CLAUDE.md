@@ -1,4 +1,25 @@
+> Master research and product context: [EDGELEGAL_MASTER_CONTEXT.md](docs/EDGELEGAL_MASTER_CONTEXT.md). Review its evidence links and current limitations before relying on historical notes below.
+
+> Current product update, 30 November 2026. See [Latest product and engineering handoff](docs/CURRENT_PRODUCT_HANDOFF.md) for the Quick and Full NDA reviews, saved reviews, chatbot, UI changes, benchmarks, verification and open work. Older material in this file is historical where it conflicts.
+
 # EdgeLegal — Context for Claude
+
+**Current product handoff, 30 November 2026:** Read [Current Product Handoff](docs/CURRENT_PRODUCT_HANDOFF.md) first. The historical descriptions below predate the Model 3 website integration, product pages, chatbot and the user's latest reported issues.
+
+**Current handoff (2026-11-14).** Start with [EdgeLegal Research Progress](docs/EdgeLegal_Progress.md)
+for the current results, decisions, and training handoff. The dated entries
+below provide engineering history.
+
+BM25 leads on development rank-one accuracy (613/1,037). Hybrid reranked
+with MiniLM leads on contradictions caught (49/95). These are offline
+results. Live scoring uses BGE, the top clause, and the 0.95 gate.
+The five-clause classifier reached 60.85% on development. The opt-in document-level
+model reached 86.11% on development and 89.09% on 103 held-out NDAs with
+zero LLM calls. The opt-in model-directed lookup route is implemented.
+The hard-case Groq pilot is complete. Document DeBERTa, top-five RAG,
+fixed lookup, and the agent scored 12, 9, 7, and 6 out of 14. The full
+matched held-out routing comparison remains pending.
+[Experiment report](results/oversized-clause-dev/report.md)
 
 Read this first, before exploring the repo. Last updated 2026-09-27 (evening)
 by a Cowork session doing a full resync: read every file in the repo fresh
@@ -23,7 +44,7 @@ without hurting accuracy, and only if its confidence is actually calibrated?
 
 Full plan: `EdgeLegal_Project_Guide.md` (scope, architecture, the 3 required
 experiment configs A/B/C, metrics, definition of done — this is the source
-of truth for scope). `EdgeLegal_Implementation_Summary.md` claims ~40%
+of truth for scope). the historical implementation summary claims ~40%
 complete; that number is optimistic — see "Actual state" below.
 
 Dataset: ContractNLI (607 NDAs, 17 fixed hypotheses, Entailment /
@@ -149,16 +170,10 @@ mechanism — no longer a stub.
   has to be reported as "we checked calibration and it failed under
   deployment conditions," not skipped past.
 
-  **Second cause found (2026-09-27, same session): retrieval itself has a
-  real gap, independent of the classifier.** Ran
-  `retrieval_accuracy_check.py` (zero LLM, zero classifier — full 123-doc
-  test split, 1188 real Entailment/Contradiction cases): the gold evidence
-  clause is only included in the gap-filtered retrieval set **73.1%** of the
-  time (Entailment 72.7%, Contradiction 74.5%). In the other **27%**, the
-  classifier is scored against the wrong clause entirely — no amount of
-  retraining fixes that, since the input itself is wrong. This is a hard
-  ceiling on triage accuracy independent of the NotMentioned-premise issue
-  above.
+  **September retrieval diagnostic.** The reported 73.1% is inclusion anywhere
+  in the gap-filtered set for mappable Entailment/Contradiction evidence.
+  The classifier sees the top clause only, and tokenization can truncate it.
+  This measure does not set an accuracy ceiling.
 
   **Two separate fixes needed, not one:**
   1. Retrain the classifier with deployment-realistic premises (retrieved-
@@ -174,10 +189,9 @@ mechanism — no longer a stub.
      research-scope discussion for why it was rejected as a general
      direction)?
 
-  Retraining the classifier alone caps out around ~73% regardless of
-  training quality until retrieval also improves. **Re-run both this
-  in-pipeline triage check AND `retrieval_accuracy_check.py` after any fix**
-  before touching Configs A/B/C again.
+  Retrieval and retraining are candidate remedies. See the
+  [current handoff](docs/EdgeLegal_Progress.md) for the development diagnostics
+  that should precede either change.
 - **Frozen threshold**: tau = **0.95**, selected on the dev split only
   (never touched test) — 98.4% coverage, macro-F1 0.9511 among kept cases.
   Full sweep (0.60-0.95) logged in git history of this file / see
@@ -193,7 +207,7 @@ mechanism — no longer a stub.
     `LABEL2ID`/`ID2LABEL`, `compute_class_weights()`. **Label order is
     Contradiction=0, Entailment=1, NotMentioned=2** — matches the
     checkpoint's native head order, NOT alphabetical or the order named in
-    `architecture123.md`'s prose. Premise = concatenated evidence-span text
+    the earlier architecture outline's prose. Premise = concatenated evidence-span text
     when spans exist; falls back to the full (tokenizer-truncated) document
     text when they don't (always true for NotMentioned in this dataset —
     verified: all 423 dev NotMentioned examples have empty `spans`). This
@@ -208,7 +222,7 @@ mechanism — no longer a stub.
     device)`, `compute_calibration(confidences, correct)`,
     `select_threshold(model, dataloader, device)`,
     `_collect_predictions(...)`. Signature takes a model + dataloader
-    directly (not `(predicted, gold)` label lists as `architecture123.md`
+    directly (not `(predicted, gold)` label lists as the earlier architecture outline
     originally sketched) — matches what `kaggle_train.ipynb` actually calls.
   - `backend/app/triage_model/infer.py` — `predict(clause, hypothesis) ->
     (label, confidence)`. Fixed 2026-09-27: previously checked
@@ -285,21 +299,31 @@ What's still worth flagging separately:
   renders it. This is the **dev-premise** calibration only; it does not
   contradict the deployment-calibration failure above.
 
-### Matched 20-doc A/B/C run — PRELIMINARY, not paper-grade (2026-09-29)
+### Exploratory recalibration preview (2026-09-29) — cheap fix does NOT rescue routing
 
-**Status: IN PROGRESS** (started 2026-09-29 07:01 IST). Command, from
-`EdgeLegal_CodeBase/` with `backend/venv`:
-`python -m backend.app.experiment_runner --configs A B C --limit 20`.
-All three configs run on the same first 20 test documents (340 pairs each)
-so they can be paired for McNemar. Groq is the LLM (`LLM_PROVIDER=groq`),
-so every file is self-flagged `paper_grade: false`. Groq's shared 8k
-tokens/minute org limit causes constant 429 retries. Pairs that exhaust
-their retries are recorded as `error` rows: accuracy/ECE exclude them, but
-`compute_significance()` would count them as wrong. So McNemar will be
-reported two ways: on the pairs clean in all 3 configs (primary), and on the
-raw files. Results and the significance numbers go here when the run
-finishes. Paper numbers still need the full 123-doc test split,
-`--repeats`, and Ollama.
+`backend/app/recalibration_preview.py` (pure Python, no torch) fits Platt
+scaling and isotonic regression on the classifier's saved confidence
+(`triage_confidence` vs `triage_label == gold`) in
+`results/C_finetuned_triage_20260927T143308+0000.json` (20 test docs, 340
+pairs), grouped 5-fold by document so no contract is on both sides.
+**Exploratory only — this is a small TEST-split sample; a proper version must
+fit on dev-split in-pipeline pairs and evaluate on test.** Findings:
+- Raw confidence has weak signal about correctness: AUROC 0.61 (0.5 = none).
+- Held-out ECE: raw 0.440 -> Platt 0.040, isotonic 0.126. So recalibration
+  makes the confidence *honest*.
+- But it doesn't make it *useful*: after Platt, no pair scores above 0.7, so a
+  reliable threshold accepts ~0% of cases (nothing saved); isotonic accepts
+  ~12% at only 0.67 accuracy. The problem is discrimination, not just
+  calibration — fixing it needs retraining with deployment-realistic premises.
+- Paper framing candidate: "calibration is fixable post hoc, usefulness is
+  not" — calibration and discrimination are separate failures.
+
+### Matched A/B/C pilots
+
+The September 20-contract matched attempt stopped at the Groq quota cap. A
+separate November pilot completed all three configs on 51 development cases.
+See the [pilot report](results/groq-pilot-20261110/report.md) and the
+[current handoff](docs/EdgeLegal_Progress.md). The full test comparison is pending.
 
 ## What's NOT built yet
 
@@ -312,8 +336,8 @@ Still genuinely missing:
   before any paper-grade Config C run, or the headline calibration claim
   won't survive review.
 - McNemar significance testing between configs — implemented in
-  `experiment_runner.py`; a preliminary matched 20-doc run is in progress
-  (see "Experiment runs"). Not yet run on the full test split.
+  `experiment_runner.py`. No final held-out comparison or significance results
+  exist.
 
 Frontend (`frontend/`) is now well beyond what the plan called for at this
 stage — see the new Frontend section below for the full rundown (history,
@@ -321,7 +345,7 @@ analytics, research, and decision-trail pages all now exist).
 
 ## Housekeeping / gotchas
 
-- Only one git commit ("Initial Commit"); everything since is uncommitted.
+- The repository has a commit history and local edits. Check `git status` before changing files.
   `chroma_db/` and `__pycache__/` got tracked before `.gitignore` excluded
   them, so `git status` is noisy with binary diffs — clean this up
   (`git rm -r --cached backend/chroma_db backend/app/**/__pycache__`) before
@@ -410,20 +434,13 @@ and the efficiency argument the triage layer is supposed to demonstrate
 (Groq is cloud-GPU-fast, so it can't show the cost the triage layer exists
 to cut).
 
-## Literature review (added 2026-09-25)
+## Literature review
 
-See `researchpaper_claude/literature_review.md` for a full gap analysis against current
-publications (searched arXiv, ACL Anthology, IEEE Xplore, ACM DL, SpringerLink). Short
-version: the core triage mechanism isn't novel in the abstract (LLM cascades exist, and
-one legal-specific paper - LegalWiz, Oct 2025 - already does NLI-confidence-gated
-escalation to an LLM for legal contradiction detection). The genuine, still-open gap is
-combining that mechanism with an explicit calibration check (ECE), on the standard
-ContractNLI benchmark specifically, with the full A/B/C comparison - nobody has done
-that combination yet. Read `researchpaper_claude/notes/03-legalwiz-CLOSEST-COMPETITOR.md`
-before writing related work. One paper could not be accessed
-("Multi-Agent Orchestration of Local LLMs for Contract Review under Resource
-Constraints", ACM ICBAR 2025) and is flagged as a priority follow-up - closest title
-match found, contents unverified.
+The [literature review](researchpaper_claude/literature_review.md) tracks overlap
+with legal confidence gating and adaptive retrieval. The paper's question is
+how retrieved evidence affects confidence and routing on ContractNLI. The
+specific novelty claim still needs a targeted review. The ACM paper on
+multi-agent local contract review remains unverified.
 
 ## Future work — multi-layer contradiction detection (added 2026-09-26)
 

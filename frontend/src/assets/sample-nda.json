@@ -1,0 +1,67 @@
+{
+  "title": "Sample NDA review",
+  "findings": [
+    {
+      "id": "confidentiality",
+      "status": "supported",
+      "label": "Both parties must keep information confidential",
+      "summary": "The confidentiality duty applies to both parties.",
+      "citation": {
+        "id": "confidentiality",
+        "page": 1,
+        "text": "Each party must keep the other party's confidential information private.",
+        "bbox": [
+          62.0,
+          343.48,
+          436.46,
+          355.48
+        ]
+      },
+      "question": "Section 2 sets confidentiality duties. Who should we contact if information is shared by mistake?"
+    },
+    {
+      "id": "duration",
+      "status": "conflict",
+      "label": "Confidentiality lasts one year",
+      "summary": "The example checklist asks for one year. Section 4 says three years from disclosure.",
+      "citation": {
+        "id": "duration",
+        "page": 2,
+        "text": "These obligations continue for three years from the date of disclosure.",
+        "bbox": [
+          62.0,
+          227.48,
+          433.51,
+          239.48
+        ]
+      },
+      "question": "Section 4 sets a three-year term. Would you consider a one-year term from the date of disclosure?"
+    },
+    {
+      "id": "return",
+      "status": "needs_evidence",
+      "label": "Return and deletion requirements",
+      "summary": "Section 5 points to Schedule A. That schedule was not included in this sample.",
+      "citation": {
+        "id": "return",
+        "page": 2,
+        "text": "The return and deletion process is set out in Schedule A.",
+        "bbox": [
+          62.0,
+          343.48,
+          363.49,
+          355.48
+        ]
+      },
+      "question": "Could you share Schedule A so we can check the return and deletion process referenced in Section 5?"
+    },
+    {
+      "id": "governing-law",
+      "status": "not_found",
+      "label": "Governing law is specified",
+      "summary": "No governing law clause was found in the readable pages supplied.",
+      "citation": null,
+      "question": "Could you confirm which governing law you intend to apply and where it should be stated?"
+    }
+  ]
+}

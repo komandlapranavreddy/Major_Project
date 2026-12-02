@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { GitFork } from "lucide-react";
 import { Logo } from "@/components/landing/logo";
 
@@ -14,6 +15,8 @@ export function Footer() {
             </p>
           </div>
         </div>
+
+        <Link to="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy &amp; data</Link>
 
         <a
           href="#"

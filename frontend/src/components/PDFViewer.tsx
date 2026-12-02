@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, FileX } from 'lucide-react';
@@ -9,11 +9,10 @@ import { easeOut, panelSurface } from '@/lib/design';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 
-// Set worker path to local or CDN
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
 
 interface PDFViewerProps {
-  file: File | null;
+  file: File | string | null;
   activeCitation: ReportCitation | null;
 }
 
@@ -48,11 +47,10 @@ export function PDFViewer({ file, activeCitation }: PDFViewerProps) {
     }
   }, [activeCitation]);
 
-  const fileUrl = useMemo(() => (file ? URL.createObjectURL(file) : ''), [file]);
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
-    setPageNumber(1);
+    setPageNumber(Math.min(numPages, activeCitation?.page ?? 1));
   }
 
   const pageSkeleton = (
@@ -88,22 +86,26 @@ export function PDFViewer({ file, activeCitation }: PDFViewerProps) {
   return (
     <div className={cn('flex h-full flex-col overflow-hidden rounded-2xl border', panelSurface)}>
       {/* Toolbar */}
-      <div className="glass flex h-14 shrink-0 items-center justify-between border-b border-border/60 px-4">
+      <div className="glass flex h-14 shrink-0 items-center justify-between border-b border-border/60 px-2 sm:px-4">
         <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon"
+            className="h-8 w-8 sm:h-10 sm:w-10"
+            aria-label="Previous page"
             onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
             disabled={pageNumber <= 1}
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <span className="w-24 text-center text-sm font-medium tabular-nums text-muted-foreground">
+          <span className="w-20 text-center text-sm font-medium tabular-nums text-muted-foreground">
             Page {pageNumber} of {numPages || '--'}
           </span>
           <Button
             variant="ghost"
             size="icon"
+            className="h-8 w-8 sm:h-10 sm:w-10"
+            aria-label="Next page"
             onClick={() => setPageNumber((p) => Math.min(numPages || p, p + 1))}
             disabled={pageNumber >= (numPages || 1)}
           >
@@ -112,13 +114,13 @@ export function PDFViewer({ file, activeCitation }: PDFViewerProps) {
         </div>
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" onClick={() => setScale((s) => Math.max(0.5, s - 0.2))}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10" aria-label="Zoom out" onClick={() => setScale((s) => Math.max(0.5, s - 0.2))}>
             <ZoomOut className="h-4 w-4" />
           </Button>
-          <span className="w-12 text-center text-sm font-medium tabular-nums text-muted-foreground">
+          <span className="w-10 text-center text-sm font-medium tabular-nums text-muted-foreground">
             {Math.round(scale * 100)}%
           </span>
-          <Button variant="ghost" size="icon" onClick={() => setScale((s) => Math.min(3, s + 0.2))}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10" aria-label="Zoom in" onClick={() => setScale((s) => Math.min(3, s + 0.2))}>
             <ZoomIn className="h-4 w-4" />
           </Button>
         </div>
@@ -127,7 +129,7 @@ export function PDFViewer({ file, activeCitation }: PDFViewerProps) {
       {/* Viewer Area */}
       <div ref={viewerRef} className="relative flex-1 overflow-auto bg-muted/40 p-4">
         <Document
-          file={fileUrl}
+          file={file}
           onLoadSuccess={onDocumentLoadSuccess}
           loading={
             <div role="status" aria-label="Loading PDF">

@@ -1,16 +1,19 @@
 import os
+from pathlib import Path
 import shutil
 import time
 import uuid
 from typing import List, Literal, Optional
 
-import fitz  # PyMuPDF
-from fastapi import FastAPI, Request, UploadFile, File, HTTPException, Query
+import pymupdf as fitz
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, Request, UploadFile, File, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 from app import history_db
 from app import research
+from app.nda_review import document_operation, require_local_document_access, router as nda_review_router, uploaded_pdf
 from app.schemas import (
     UploadResponse,
     AnalyzeRequest,
@@ -21,7 +24,9 @@ from app.schemas import (
     ResearchMetrics,
 )
 from app.agent import live_service
-from app.logging_config import configure_logging, get_logger, log_exception, log_step
+from app.logging_config import configure_logging, get_logger, log_exception, log_step, omit_private_check_logs
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 # Configuring logging here (rather than relying only on get_logger()'s
 # implicit first-call setup) makes main.py's own import order the anchor:
@@ -36,6 +41,9 @@ app = FastAPI(
     version="0.1.0"
 )
 
+app.include_router(nda_review_router)
+local_document_dependencies = [Depends(require_local_document_access)]
+
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
@@ -45,7 +53,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "..", "uploads")
+UPLOAD_DIR = os.getenv("EDGELEGAL_UPLOAD_DIR", os.path.join(os.path.dirname(__file__), "..", "uploads"))
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 history_db.init_db()
@@ -84,15 +92,15 @@ async def log_requests(request: Request, call_next):
 async def health_check():
     return {"status": "ok"}
 
-@app.post("/upload", response_model=UploadResponse)
+@app.post("/upload", response_model=UploadResponse, dependencies=local_document_dependencies)
 async def upload_document(file: UploadFile = File(...)):
     if not file.filename.endswith('.pdf'):
-        logger.warning("Rejected upload: filename=%r is not a .pdf", file.filename)
+        logger.warning("Rejected upload: unsupported file extension")
         raise HTTPException(status_code=400, detail="Only PDF files are supported")
 
     doc_id = str(uuid.uuid4())
     file_path = os.path.join(UPLOAD_DIR, f"{doc_id}.pdf")
-    log_step(logger, "upload.start", doc_id=doc_id, filename=file.filename)
+    log_step(logger, "upload.start", doc_id=doc_id)
 
     # Save the file
     with open(file_path, "wb") as buffer:
@@ -101,13 +109,23 @@ async def upload_document(file: UploadFile = File(...)):
     try:
         # Structure-aware clause parsing + indexing for the live triage agent.
         clause_count = live_service.index_document(doc_id, file_path)
-    except Exception as e:
+    except fitz.FileDataError:
+        os.remove(file_path)
+        raise HTTPException(status_code=422, detail="This PDF could not be opened. Upload a readable PDF.") from None
+    except Exception:
         log_exception(logger, "index_document() failed - cleaning up upload",
-                      doc_id=doc_id, filename=file.filename)
+                      doc_id=doc_id)
         # Cleanup on failure
         if os.path.exists(file_path):
             os.remove(file_path)
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Could not read this PDF.") from None
+
+    if clause_count == 0:
+        os.remove(file_path)
+        raise HTTPException(
+            status_code=422,
+            detail="No readable text found. Upload a PDF with selectable text or run OCR on the scan first.",
+        )
 
     try:
         with fitz.open(file_path) as pdf:
@@ -119,30 +137,35 @@ async def upload_document(file: UploadFile = File(...)):
     log_step(logger, "upload.done", doc_id=doc_id, n_clauses=clause_count)
     return UploadResponse(doc_id=doc_id, message=f"Successfully processed {clause_count} clauses.")
 
-@app.post("/analyze", response_model=ReportResult)
-async def analyze_document(request: AnalyzeRequest):
-    log_step(logger, "analyze.start", doc_id=request.doc_id,
-             hypothesis=request.hypothesis[:80])
+@app.post("/analyze", response_model=ReportResult, dependencies=local_document_dependencies)
+def analyze_document(request: AnalyzeRequest):
     try:
-        result = live_service.run_agent(request.doc_id, request.hypothesis)
-        report = ReportResult(**result)
-    except Exception as e:
-        log_exception(logger, "run_agent() failed", doc_id=request.doc_id,
-                      hypothesis=request.hypothesis[:80])
-        raise HTTPException(status_code=500, detail=str(e))
+        doc_id = uuid.UUID(request.doc_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Document not found.") from None
 
-    # History is best-effort: a DB failure must never cost the user their result.
-    try:
-        history_db.record_analysis(request.doc_id, request.hypothesis, report.model_dump())
-    except Exception:
-        log_exception(logger, "Failed to record analysis in history",
-                      doc_id=request.doc_id)
+    with document_operation(), omit_private_check_logs():
+        uploaded_pdf(doc_id)
+        try:
+            result = live_service.run_agent(str(doc_id), request.hypothesis)
+            report = ReportResult(**result)
+        except live_service.NoIndexedClausesError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except live_service.ReviewProviderError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except Exception:
+            raise HTTPException(status_code=500, detail="Could not analyze this document.") from None
 
-    log_step(logger, "analyze.done", doc_id=request.doc_id, label=report.label)
+        # History is best-effort: a DB failure must never cost the user their result.
+        try:
+            history_db.record_analysis(str(doc_id), request.hypothesis, report.model_dump())
+        except Exception:
+            pass
 
+    log_step(logger, "analyze.done", doc_id=str(doc_id), label=report.label)
     return report
 
-@app.get("/history", response_model=HistoryPage)
+@app.get("/history", response_model=HistoryPage, dependencies=local_document_dependencies)
 async def get_history(
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
@@ -157,11 +180,11 @@ async def get_history(
         raise HTTPException(status_code=422, detail="'since' must be an ISO-8601 timestamp")
     return HistoryPage(items=items, total=total, limit=limit, offset=offset)
 
-@app.get("/history/documents", response_model=List[HistoryDocument])
+@app.get("/history/documents", response_model=List[HistoryDocument], dependencies=local_document_dependencies)
 async def get_history_documents():
     return history_db.list_documents()
 
-@app.get("/analytics", response_model=Analytics)
+@app.get("/analytics", response_model=Analytics, dependencies=local_document_dependencies)
 async def get_analytics():
     return history_db.get_analytics()
 
@@ -169,14 +192,14 @@ async def get_analytics():
 async def get_research_metrics():
     return research.get_research_metrics()
 
-@app.get("/history/{analysis_id}", response_model=ReportResult)
+@app.get("/history/{analysis_id}", response_model=ReportResult, dependencies=local_document_dependencies)
 async def get_history_item(analysis_id: int):
     report = history_db.get_analysis(analysis_id)
     if report is None:
         raise HTTPException(status_code=404, detail="Analysis not found")
     return ReportResult(**report)
 
-@app.get("/documents/{doc_id}/file")
+@app.get("/documents/{doc_id}/file", dependencies=local_document_dependencies)
 async def get_document_file(doc_id: str):
     try:
         uuid.UUID(doc_id)

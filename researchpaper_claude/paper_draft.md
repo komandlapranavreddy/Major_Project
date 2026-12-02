@@ -1,10 +1,6 @@
 # EdgeLegal: Confidence-Routed Legal Contradiction Detection — Paper Draft
 
-Working draft for the conference paper. Sections marked **[PENDING NUMBERS]**
-need the matched Config A/B/C run (see CLAUDE.md "Experiment runs") before
-they can be finished — everything else here can be finalized now. Do not
-fill placeholder numbers with guesses; leave them marked until the real run
-lands, per Project Guide §6.3 ("do not cherry-pick, report honestly").
+**Working status (22 November 2026).** The original title and routing question below describe the initial study. The proposed submission focus is *From Verdict to Citation: Evidence Loss in Local NDA Review*. The document-only result, contradiction audit and development citation replay are complete. The equal-length citation comparison, independent support review and matched hosted routing evaluation remain open. [Literature and scope decision](literature_review.md) · [Research handoff](../docs/EdgeLegal_Progress.md)
 
 ---
 
@@ -18,26 +14,28 @@ An Honest Calibration Check")
 
 ---
 
-## Abstract **[PENDING NUMBERS — draft shape only]**
+## Abstract (development results)
 
-Legal contradiction detection with LLMs is accurate but expensive: every
-clause-hypothesis pair costs a full LLM call. We evaluate whether a small,
-fine-tuned NLI classifier can safely gate escalation to an LLM — accepting
-its own prediction when confident, escalating only uncertain cases — on the
-ContractNLI benchmark. Unlike prior confidence-gated legal contradiction
-work (LegalWiz, 2025), which does not verify calibration, we explicitly
-measure whether the classifier's confidence can be trusted for routing
-(Expected Calibration Error, reliability diagrams) before relying on it,
-and compare a no-triage baseline (Config A), an off-the-shelf pretrained
-checkpoint (Config B), and our fine-tuned classifier (Config C) on the same
-test split with paired significance testing. [RESULT SENTENCE PENDING —
-this is where the calibration finding goes: on held-out validation data the
-classifier is well-calibrated (ECE = 0.0285), but under deployment
-conditions — real single-clause retrieval instead of oracle evidence spans —
-calibration degrades substantially (ECE = 0.44 in a preliminary run),
-demonstrating that dev-set calibration does not guarantee deployment-time
-trustworthiness for routing decisions.] [Efficiency/accuracy trade-off
-numbers pending the paper-grade run.]
+Confidence-based routing can reduce the number of calls to a large language
+model (LLM), but it depends on the reliability of the smaller model's
+predictions. We study a fine-tuned DeBERTa classifier for document-level
+natural language inference on ContractNLI. On 1,037 development cases,
+rank-one retrieval yielded 51.5% accuracy. Supplying annotated evidence
+corrected 278 of the 301 rank-one errors on Entailment and Contradiction.
+Retrieving up to three clauses increased the number of cases with a
+complete visible evidence span from 222 to 391 of 614, while a
+confidence-based override raised accuracy to 53.7% and reduced recall on
+genuine Not Mentioned cases. With the parser and rank-one classifier fixed,
+BM25 reached 59.11% accuracy and caught 39 of 95 contradictions. Reranking
+Hybrid retrieval with MiniLM reached 58.24% accuracy and caught 49
+contradictions. Fine-tuning DeBERTa on overlapping document windows
+raised accuracy to 86.11% on development. The frozen checkpoint reached
+89.09% on 103 held-out contracts without LLM calls. In a separate
+three-contract routing pilot, the
+fine-tuned gate would have skipped 42 of 51 LLM calls and made 24 errors
+among those 42 accepted predictions. These development findings show how
+evidence selection and overconfident predictions can undermine routing.
+The full held-out accuracy and call-rate comparison is pending.
 
 ---
 
@@ -75,56 +73,39 @@ trustworthy, that is still a valid, honestly reportable finding.
 
 ## 2. Related Work
 
-- **ContractNLI** (Koreeda & Manning, EMNLP Findings 2021) — source dataset
-  and the original Span-NLI-BERT baseline. We use the standard 3-way
-  Entailment/Contradiction/NotMentioned formulation exactly as defined
-  there; no new label taxonomy is proposed.
-- **LegalWiz** (2025) — the closest prior work: NLI-confidence-gated
-  escalation to GPT-4o for legal contradiction detection. Uses 50
-  synthetically generated documents and performs no calibration analysis
-  of the routing confidence itself.
-- **LLM cascades / confidence-based early exit / Adaptive-RAG** — the
-  general routing mechanism is established outside the legal domain; a
-  March-2026 survey on model routing/cascading notes that explicit
-  ECE/reliability-diagram checks are largely absent from standard practice
-  even there.
-- **"Can Small Models Reason About Legal Documents?"** (Mar 2026) — uses
-  ContractNLI, but for zero/few-shot generative LLM comparison, not
-  routing.
-- **Deterministic Fuzzy Triage** — mentions calibration metrics in its
-  methodology but does not report actual ECE values.
-- **LegalBERT / domain-pretrained legal Transformers** — established for
-  legal clause classification/NER; less commonly evaluated as a routing
-  gate inside an agentic pipeline specifically.
-- **DeBERTa** — disentangled attention, strong general NLI performance; a
-  valid non-legal-domain alternative to LegalBERT, used here via
-  `cross-encoder/nli-deberta-v3-base`, warm-started from its native 3-class
-  NLI head rather than a randomly initialized head.
-- **ContraGen** (arXiv:2510.03418, Oct 2025) — closest *concurrent* work:
-  a multi-agent framework combining NLI and LLM scores (confidence-weighted
-  hybrid scoring) for contradiction detection in synthetic enterprise
-  documents. Differs from this project on every axis that matters here: no
-  ContractNLI/legal-contract focus, no accept-or-escalate threshold gate
-  (it blends scores rather than routing), and no calibration/ECE analysis.
+SENTLI evaluates aggregation of sentence-level inference scores on ContractNLI. DocInfer learns to select evidence from a document graph and reports both verdict and evidence metrics. PAKTON evaluates agentic contract review on the official ContractNLI split. LegalBench-RAG targets precise snippets, and An et al. study local multi-agent retrieval for clause-level risk on synthetic manufacturing contracts. These precedents motivate a narrower comparison in EdgeLegal. Holding the document verdict fixed, we measure how much annotated evidence survives selection of the clause returned to a reviewer. [SENTLI](https://aclanthology.org/2022.findings-emnlp.28/) · [DocInfer](https://aclanthology.org/2022.emnlp-main.51/) · [PAKTON, Appendix G](https://aclanthology.org/2025.emnlp-main.403.pdf) · [LegalBench-RAG](https://arxiv.org/abs/2408.10343) · [Local multi-agent contract review](https://doi.org/10.1145/3800227.3800266)
 
-**The gap this paper targets** (confirmed from three independent angles —
-see `literature_review.md` for full detail): (1) calibration is checked
-nowhere in this specific space, (2) nobody has run a confidence-gated
-triage system on the standard ContractNLI benchmark itself, (3) the
-three-way honest comparison (no-triage vs. pretrained vs. fine-tuned, same
-test split, paired significance testing) does not appear in the literature
-found.
+Koreeda and Manning define ContractNLI as a document-level inference task
+and introduce a baseline that predicts verdicts and identifies evidence
+spans. Vaddi evaluates prompted small language models using lexical and
+dense retrieval on several legal tasks, including ContractNLI. Buchmann,
+Liu, and Gurevych also use ContractNLI in their long-document benchmark
+and evaluate whether evidence quality can support selective prediction.
+Together, these studies motivate measuring evidence and answer quality
+separately. [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/) ·
+[Small models for legal documents](https://arxiv.org/abs/2603.25944) ·
+[Attribute or Abstain](https://aclanthology.org/2024.emnlp-main.463/)
 
-**Contribution statement**: We evaluate whether a fine-tuned legal NLI
-classifier's confidence can be trusted to gate escalation to a local LLM
-for contradiction detection on the ContractNLI benchmark. Unlike prior
-confidence-gated legal contradiction detection, which applies
-confidence-weighted escalation without verifying calibration, we explicitly
-measure whether the routing classifier's confidence is calibrated (ECE,
-reliability diagram) before treating it as trustworthy for routing, under
-both idealized (oracle evidence span) and deployment (real retrieval)
-conditions — and compare a no-triage baseline, an off-the-shelf pretrained
-checkpoint, and our fine-tuned classifier on the same test split.
+FrugalGPT learns cascades across LLMs to balance quality and inference
+cost. Guo et al. study whether predicted confidence matches observed
+correctness and establish a reference for expected calibration error.
+In the legal domain, LegalWiz uses an NLI classifier to mine
+contradictions in synthetic documents. Its mining agent escalates
+predicted contradictions or low-confidence pairs to GPT-4o. CoAL-RAG
+uses retrieval consistency to choose a search strategy.
+[FrugalGPT](https://arxiv.org/abs/2305.05176) ·
+[Calibration of modern neural networks](https://proceedings.mlr.press/v70/guo17a.html) ·
+[LegalWiz, §3.2](https://arxiv.org/html/2510.03418v2#S3.SS2) ·
+[CoAL-RAG](https://arxiv.org/abs/2608.17536)
+
+Our study measures how evidence retrieval and token truncation affect
+a fixed DeBERTa classifier's document-level verdicts and confidence.
+The paired development comparisons track whether annotated spans reach
+the classifier and how often supplying annotated evidence changes wrong
+verdicts. The planned held-out evaluation measures the accuracy and
+call-rate trade-off when an LLM handles escalated cases. The
+[literature review](literature_review.md) records the scope of the
+comparison and remaining source checks.
 
 ---
 
@@ -151,118 +132,313 @@ a LangGraph state machine (`agent/graph.py`), used identically by the
 research evaluation harness and the live demo application (see
 implementation note below).
 
-**Implementation note (system contribution, not just an experiment
-script)**: the live demonstration application and the offline evaluation
-harness run the exact same agent graph, retrieval pipeline, and triage
-model — not two separate implementations that happen to agree. This
-matters for the calibration finding in Section 5/6: the deployment-time
-calibration measurement is not a simulation of the live system, it *is* the
-live system's own code path, run offline against labeled data.
+The app and the standard runner share the routing graph, retrieval, and
+triage code. The app extracts text from uploaded PDFs and escalates through
+Groq. The benchmark indexes ContractNLI's supplied text. The offline
+development diagnostics evaluate the classifier and retrieved evidence
+without invoking the LLM.
 
 ---
 
 ## 4. Experimental Design
 
-Three configurations, run on the same test split, same threshold-selection
-procedure, same hardware, same LLM:
+**Data and evaluation unit.** ContractNLI contains 607 NDAs and 17 fixed
+hypotheses. Its train, development, and test splits contain 423, 61, and
+123 contracts. The decision unit is a contract–hypothesis pair with a
+document-level label of Entailment, Contradiction, or Not Mentioned. The
+development comparisons use all 1,037 pairs. Evidence evaluation uses the
+614 pairs with annotated spans. Not Mentioned has no positive span.
 
-| Configuration | Description | Purpose |
-|---|---|---|
-| A — No-Triage Baseline | Every clause pair sent directly to the LLM | Control |
-| B — Existing Checkpoint | Off-the-shelf `cross-encoder/nli-deberta-v3-base`, no ContractNLI fine-tuning, gates the LLM | "Why not just use what's already published?" |
-| C — Our Fine-Tuned Triage | Fine-tuned on ContractNLI's train split, gates the LLM | The project's actual contribution |
+**Classifier and evidence comparisons.** The prepared-input evaluator
+supplies annotated spans for Entailment and Contradiction and document text
+for Not Mentioned. The retrieval baseline supplies the top clause to the
+same checkpoint. An evidence span is visible if the tokens overlapping at
+least one complete annotated span remain after the 512-token pair limit.
+We rerun wrong Entailment and Contradiction cases with the annotated spans
+to test how often providing that evidence changes the answer. That rerun
+is an error analysis, not a score on all 1,037 cases.
 
-Metrics: classification quality (accuracy, per-class precision/recall/F1
-given class imbalance — Contradiction is the minority class at ~9% of
-data and the class the whole system is about); system efficiency (% of
-cases resolved without an LLM call, mean/p50/p95 latency, resource usage);
-calibration (ECE, reliability diagram) for the triage classifier's
-confidence, measured both on held-out validation data (oracle evidence
-spans) and under deployment conditions (real single-clause retrieval);
-paired significance testing (McNemar's test) between configurations, given
-ContractNLI's test split is not large (~123 contracts).
+**Parser and scoring variants.** We compare the default parser with an
+opt-in split for clauses over 2,000 characters, holding the retriever and
+checkpoint fixed. The top-three comparison uses the default parser and
+preserves the saved top-one prediction. Its primary rescue rule can replace
+a rank-one Not Mentioned verdict if an alternate gives a positive verdict
+at confidence ≥0.95 and qualifying alternatives do not disagree. We
+compare that rule with agreement between both alternates, the existing
+15% retrieval-distance band, a logistic verifier evaluated in five
+contract-grouped development folds, and a hypothesis-conditioned TF-IDF
+evidence scorer trained on the 423 training contracts. The scorer uses
+visible clause text and a fixed 0.50 cutoff to filter eligible overrides.
 
-Threshold tau = 0.95 was selected on the validation split only, before any
-test-split evaluation, and not revisited afterward.
+**Retrieval variants.** We compare the default BGE embeddings with Chroma
+cosine ranking, per-contract BM25 with case-folded word tokens
+(`k1=1.2`, `b=0.75`), and equal-weight reciprocal rank fusion
+(`k=60`). A fourth arm uses the frozen MS MARCO MiniLM-L-6-v2
+cross-encoder to reorder Hybrid's five candidates under a 512-token limit.
+All four arms score the first clause with the same DeBERTa checkpoint
+and use the default parser. We also audit exact numbered references in
+the initial BGE result by looking up unique headings within the same
+contract. That audit measures raw evidence containment.
 
-## 5. Results **[PENDING NUMBERS]**
+**Routing comparison.** A sends all cases to the LLM. B routes through the
+off-the-shelf DeBERTa NLI checkpoint, and C through the ContractNLI-tuned
+checkpoint. Both gates use the existing 0.95 threshold. The November pilot
+uses the same retrieved text and LLM prompt in all three configurations,
+with no classifier hint, and reuses identical responses. It reports
+logical calls per configuration. The standard runner currently supplies a
+preliminary classifier verdict for B/C escalations. For the final matched
+comparison, use identical prompts across arms and count failed requests
+and retries separately. Report accuracy, per-class recall, LLM call rate,
+and measured latency where available. Use paired uncertainty estimates
+that keep all hypotheses from each contract together.
 
-**5.1 Held-out validation calibration** (complete): accuracy 0.9701,
-macro-F1 0.9391 (per-class F1: Entailment 0.9699, NotMentioned 0.9988,
-Contradiction 0.8485), ECE = 0.0285 on 1037 validation examples using
-oracle evidence-span premises.
+The [proposed held-out protocol](../docs/EdgeLegal_Project_Guide.md#64-proposed-held-out-protocol-2026-11-10)
+defines a primary cohort of 103 test contracts after excluding the 20
+previously explored in the classifier diagnostic. It also specifies a
+matched-call-budget comparison and decision criteria to lock before
+scoring. The earlier retrieval-only inspection of the official test split
+will be disclosed.
 
-**5.2 Deployment-condition calibration** (complete, preliminary sample —
-20 documents / 340 pairs, not yet the full test split): accuracy dropped to
-0.5324, macro-F1 to 0.4796, ECE rose to 0.4396. At the routing threshold
-(tau=0.95), 89.1% of real pairs were still accepted directly, at roughly
-55% accuracy among the highest-confidence bin — indicating the
-classifier's confidence is not currently trustworthy for routing under
-real retrieval conditions, despite excellent calibration on
-validation-style oracle premises. [Root-cause note for methods/discussion:
-training data gives NotMentioned examples the full document as premise
-while Entailment/Contradiction get a short evidence span; deployment always
-supplies one short retrieved clause regardless of label — a likely,
-not-yet-fully-isolated mismatch between training and deployment premise
-distributions.]
+## 5. Results
 
-**5.3 Config A/B/C comparison** — PENDING the full paper-grade run
-(123-document test split, matched sample across all three configs,
-repeated latency measurements). A preliminary matched run at smaller scale
-is in progress as of this draft.
+### 5.1 Prepared inputs, retrieval, and evidence visibility
 
-**5.4 Significance testing** — PENDING; McNemar's test is implemented and
-ready to run once 5.3 lands.
+The prepared-input development evaluation reached 97.0% accuracy, 0.939
+macro F1, and 0.029 expected calibration error (ECE). Rank-one retrieval
+on the same development set yielded 51.5% accuracy. The prepared and
+retrieved premises differ, so the 97.0% result does not establish system
+accuracy. The 20-contract exploratory test sample is separate from the
+paired development comparison. It yielded 53.2% classifier accuracy and
+0.440 ECE. At 0.95, the gate accepted 303 of 340 predictions, of which
+136 were wrong. Escalation was stubbed in this diagnostic.
 
-## 6. Discussion **[Skeleton — fill in once 5.3/5.4 land]**
+| Paired development measure | Default parser | Oversized-clause split |
+|---|---:|---:|
+| Correct rank-one verdicts | 534/1,037 (51.5%) | 571/1,037 (55.1%) |
+| Top clause contains an annotated span | 256/614 | 218/614 |
+| Complete annotated span visible after tokenization | 222/614 | 218/614 |
+| Inputs exceeding 512 tokens | 195/1,037 | 1/1,037 |
+| Wrong Entailment/Contradiction verdicts corrected by annotated inputs | 278/301 | 208/228 |
 
-- Does fine-tuning (C) meaningfully outperform the off-the-shelf checkpoint
-  (B)? If not, that's a legitimate finding (off-the-shelf may already be
-  sufficient).
-- Does triage (B or C) reduce LLM calls without hurting accuracy relative
-  to the no-triage baseline (A)? If not, that supports recommending the
-  simpler architecture.
-- The calibration finding (5.2) is itself a primary result, independent of
-  5.3/5.4: it demonstrates that validation-style calibration checks are
-  insufficient evidence of deployment trustworthiness for this class of
-  system, and argues for always measuring calibration under the actual
-  retrieval conditions the classifier will see in production, not just on
-  oracle-premise benchmark splits.
+The default parser produced 34 apparent evidence hits that lost at least
+part of the span during tokenization. Giving the classifier annotated text
+also corrected 45 of 55 baseline errors where a complete span was already
+visible. The error analysis therefore motivates examining both evidence
+selection and the rest of the context the classifier receives. The split
+parser improved accuracy and reduced truncation, but missed the
+predeclared top-one evidence-hit criterion and remains opt-in.
+[Parser comparison](../results/oversized-clause-dev/report.md) ·
+[Evidence visibility data](../results/oversized-clause-dev/evidence-visibility.json)
+
+### 5.2 Additional clauses and override rules
+
+Top three increased visible evidence coverage from 222 to 391 of 614 cases.
+The primary rescue rule fixed 96 errors and introduced 73, all on cases
+labeled Not Mentioned. The net gain was 2.22 percentage points, with a
+paired 95% contract-bootstrap interval of −0.87 to +5.30 points.
+
+| Default-parser decision rule | Correct / 1,037 | Contradictions caught / 95 | Gold Not Mentioned caught / 423 | New errors vs. rank one |
+|---|---:|---:|---:|---:|
+| Rank one | 534 | 34 | 221 | 0 |
+| Top-three rescue at 0.95 | 557 | 47 | 148 | 73 |
+| Both alternates agree | 551 | 39 | 215 | 6 |
+| Retrieval-distance filter | 555 | 44 | 173 | 48 |
+| Logistic verifier | 553 | 36 | 215 | 6 |
+| Train-only text evidence scorer | 573 | 38 | 220 | 1 |
+
+The text scorer used 24,586 training clause pairs, with 4,553 visible
+evidence positives. It added 22 correct verdicts over agreement and
+introduced five fewer errors. The paired 95% contract-bootstrap interval
+for the accuracy difference was +0.58 to +3.86 percentage points. It
+caught one fewer contradiction than agreement and missed that development
+guardrail. The parser comparison and the top-three variants are separate
+experiments. No result in this table combines oversized-clause splitting
+with a top-three rule. [Cached top-three cases](../results/oversized-clause-dev/top-three.json)
+· [Text scorer decisions](../results/oversized-clause-dev/text-evidence-scorer.json)
+
+### 5.3 Retrieval comparison and cross-reference audit
+
+| Search method | Visible evidence at rank one / 614 | Visible evidence in top five / 614 | Correct / 1,037 | Contradictions caught / 95 | Gold Not Mentioned caught / 423 |
+|---|---:|---:|---:|---:|---:|
+| BGE | 222 | 484 | 534 (51.49%) | 34 | 221 |
+| BM25 | 348 | 521 | 613 (59.11%) | 39 | 237 |
+| BGE + BM25 | 312 | 520 | 574 (55.35%) | 42 | 208 |
+| BGE + BM25 reranked with MiniLM | 370 | 520 | 604 (58.24%) | 49 | 213 |
+
+Relative to BGE, BM25 gained 7.62 percentage points of accuracy (paired
+95% contract-bootstrap interval +3.95 to +11.38 points). Reranking
+improved plain Hybrid by 2.89 points (+0.77 to +5.11). Reranked Hybrid's
+accuracy was 0.87 points below BM25 (−3.86 to +2.12), while its
+contradiction recall was 10 cases higher. BM25 also retrieved 303
+rank-one inputs over the DeBERTa token limit, compared with 247 for
+reranked Hybrid and 195 for BGE.
+[Retrieval comparison](../results/oversized-clause-dev/report.md#bm25-control-and-hybrid-reranking)
+
+The reference audit found a unique target in another clause for 47 of
+164 cases with a numbered reference-like phrase in the first BGE result.
+Following the first resolvable reference recovered evidence in five cases
+missed at rank one, including four missed by the top three. Checking all
+direct references recovered nine rank-one misses. All recoveries were
+Entailment cases. Verdict changes and token visibility were outside the
+scope of this audit.
+[Cross-reference audit](../results/oversized-clause-dev/report.md#contract-cross-reference-audit)
+
+### 5.4 Document-level DeBERTa
+
+The document model uses overlapping token windows, an evidence head
+supervised by annotated spans, and pooled window representations for a
+contract-level verdict. Its epoch-three checkpoint was selected by
+development macro F1. The model received only contract text and a
+hypothesis at inference.
+
+| Split | Correct | Accuracy | Macro F1 | Contradiction | Entailment | Not Mentioned |
+|---|---:|---:|---:|---:|---:|---:|
+| Development | 893/1,037 | 86.11% | 0.8113 | 71/95 | 473/519 | 349/423 |
+| Primary held-out | 1,560/1,751 | 89.09% | 0.8503 | 138/189 | 759/820 | 663/742 |
+
+On development, the gain over the five-clause logistic combiner was
+25.27 percentage points with a paired contract-bootstrap 95% interval of
++21.70 to +28.93 points. On the 103-contract primary held-out cohort, the
+accuracy interval was 87.61–90.52% and there were zero LLM calls.
+The model missed 51 contradictions and falsely reported a mention on
+79 cases. The top-scored evidence window contained at least one complete
+annotated span in 938 of 1,009 evidence-bearing cases and in 43 of the 51
+missed contradictions. The matched routing comparison is in progress.
+[Development comparison](../results/document-nli/comparison.json)
+· [Held-out predictions](../results/held-out/document_only.json)
+
+#### Where the document model missed contradictions
+
+We joined the saved predictions for the 103-contract primary cohort to the original ContractNLI annotations by contract and hypothesis. All 189 gold contradictions had annotated evidence. The document model pooled information from multiple windows for its verdict. Here we inspect the single window its evidence head ranked highest. A span counts as covered when both character boundaries fall within that window. The coverage columns give case counts in the order **zero / some / all** complete annotated spans. A clipped span alone counts as zero.
+
+| Hypothesis | Contradiction recall | Called Entailment | Called Not Mentioned | Correct: zero / some / all | Missed: zero / some / all |
+|---|---:|---:|---:|---:|---:|
+| nda-1 · Express identification | 18/27 (66.7%) | 5 | 4 | 0 / 0 / 18 | 1 / 0 / 8 |
+| nda-2 · Technical information only | 61/74 (82.4%) | 2 | 11 | 7 / 11 / 43 | 0 / 1 / 12 |
+| nda-3 · Oral information covered | 0/2 (0.0%) | 0 | 2 | 0 / 0 / 0 | 1 / 0 / 1 |
+| nda-4 · Use only for the stated purpose | 1/7 (14.3%) | 6 | 0 | 0 / 1 / 0 | 4 / 1 / 1 |
+| nda-5 · Sharing with employees | 0/1 (0.0%) | 0 | 1 | 0 / 0 / 0 | 0 / 0 / 1 |
+| nda-7 · Sharing with third parties | 12/22 (54.5%) | 5 | 5 | 0 / 3 / 9 | 1 / 1 / 8 |
+| nda-16 · Return or destroy on termination | 0/1 (0.0%) | 1 | 0 | 0 / 0 / 0 | 0 / 0 / 1 |
+| nda-17 · Copying permitted | 18/22 (81.8%) | 4 | 0 | 0 / 1 / 17 | 0 / 0 / 4 |
+| nda-19 · Obligations may survive termination | 0/4 (0.0%) | 2 | 2 | 0 / 0 / 0 | 0 / 1 / 3 |
+| nda-20 · Retention after return or destruction | 28/29 (96.6%) | 0 | 1 | 1 / 3 / 24 | 1 / 0 / 0 |
+| No gold contradictions (8, 10, 11, 12, 13, 15, 18) | — (0 cases) | 0 | 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| **All hypotheses** | 138/189 (73.0%) | 25 | 26 | 8 / 19 / 111 | 8 / 4 / 39 |
+
+Among the 51 misses, 39 (76.5%) had every annotated span in the top window, compared with 111 of 138 (80.4%) correct contradictions. Of the eight misses with zero complete spans, two still overlapped a gold span and six had no overlap. Restricted use accounted for six misses in seven cases, all predicted Entailment. The two cases below examine that same error with different evidence available in the top passage.
+
+- **Contract 565, hypothesis nda-4.** The top passage limits use to evaluating the transaction. Farther down, span 70 permits use of information retained in representatives’ memories, subject to intellectual-property limits. Reading the later exception changes how the visible restriction applies. No annotated span overlapped the top window.
+- **Contract 451, hypothesis nda-4.** The top passage contains the evaluation-only rule, the exception allowing residual knowledge to be used for any purpose, and the definition of that knowledge (spans 35 and 38–40). A reader can identify the counterexample within this passage. The model still predicted Entailment.
+
+**Exploratory reading.** One AI reviewer read 12 misses covering all ten hypotheses with gold contradictions and four correct controls. The sample was chosen deterministically before reading, with four misses per coverage category and controls from all three. The reviewer judged four missed passages sufficient, four insufficient, and four ambiguous. All four controls were judged sufficient, including one whose window clipped the beginning of a return clause but preserved the operative requirement. These judgments use the known labels, have no second reviewer, and describe this selected sample only. All benchmark labels were retained. [Case IDs, selection rule and reasons](../results/held-out/contradiction_error_analysis.json)
+
+**Implication for EdgeLegal.** Koreeda and Manning had already identified exceptions and separated evidence as challenges in ContractNLI. Our result locates a narrower failure in EdgeLegal. The same incorrect verdict occurs with the operative exception outside the top passage and with it already visible. A targeted RAG lookup is worth testing on development contracts when a universal claim rests on a general rule or an unresolved definition. Compare reading the existing passage again with adding a retrieved exception or definition under the same verdict procedure, and count both corrected verdicts and newly introduced errors. This audit establishes where evidence appeared. It cannot establish what caused a pooled verdict or how much another lookup would improve accuracy. [Koreeda and Manning (2021), §5.2](https://aclanthology.org/2021.findings-emnlp.164.pdf#page=7)
+
+#### From evidence window to selected citation
+
+We replayed the local citation selector on the 1,037 development predictions. For each non-neutral prediction, it segments the highest-scored window into clauses and selects one by BM25 against the hypothesis. The verdict remains fixed. ContractNLI supplies flat text, so this replay treats each contract as one logical page and measures the selection that precedes PDF highlighting. We checked complete span containment after trimming boundary whitespace and excluded one whitespace-only span occurrence.
+
+Among the 544 correct Entailment or Contradiction predictions, 511 windows contained a complete annotated span. The selected clause retained one in 406 cases. In each of the 105 losses, another available clause in the same window contained a complete span. On correctly classified contradictions alone, the corresponding counts were 62 and 48 out of 71. The median excerpt length fell from 2,700 to 1,110 characters. Under the stricter requirement that every annotated span be included, the window succeeded in 394 cases, the best available single clause in 381, and BM25's choice in 309. Choosing the best clause using annotations is a retrospective ceiling.
+
+Across all 614 gold evidence-bearing cases, 406 had both a correct verdict and a selected clause containing a complete annotated span. This joint measure counts incorrect and missing verdict citations as failures. Gold overlap measures agreement with the benchmark. Human assessment of semantic support, comparison at equal excerpt length and verification of highlights on original PDFs remain open. [Per-case development replay](../results/document-nli/citation_selection_dev.json) · [Local evaluator](../backend/app/audit_citation_selection.py)
+
+The loss of any-span coverage among the 544 correct evidence-bearing predictions was 19.3 percentage points (95% paired contract-bootstrap interval 15.2–23.5 points, 5,000 resamples across 61 development contracts). This descriptive interval compares the longer window with the selected clause. It does not estimate the improvement attainable by a new selector under a fixed reading budget.
+
+#### Follow-up verdict model comparison
+
+A DeBERTa-v3-large candidate combined 192-token window overlap, learned evidence pooling with an additional vector for weak or absent evidence, and evidence-score features. We fine-tuned it for three epochs on the same 7,191 training pairs and locked the checkpoint by development accuracy before evaluation. The selected checkpoint reached 928/1,037 (89.49%) on development. On the same 1,751 previously inspected test cases as the original model, accuracy increased from 89.09% to 90.81% (+1.71 points, paired contract-bootstrap 95% interval +0.57 to +2.86). Contradiction recall rose from 138/189 to 145/189 and false mentions fell from 79 to 74. Model 3 reached 90.05% on all 2,091 official test cases. The comparison estimates the effect of the complete candidate configuration. The citation replay above used the original model's saved evidence windows. [Paired comparison and class metrics](../results/document-nli-model3/final/model3-seed2026-stride192/paired_comparison.json)
+
+### 5.5 Preliminary A/B/C comparison
+
+
+The matched November pilot covered 51 cases across three development
+contracts using GPT-OSS 20B through Groq.
+
+| Configuration | Correct / 51 | Logical LLM calls |
+|---|---:|---:|
+| A — LLM only | 33 | 51 |
+| B — pretrained NLI gate | 29 | 12 |
+| C — fine-tuned NLI gate | 23 | 9 |
+
+Config C would skip 42 calls, while 24 of those accepted verdicts were
+wrong. The sample is too small to rank the configurations reliably. The
+full held-out comparison, latency and resource measurements, and
+confirmatory uncertainty estimates are pending. [Pilot report](../results/groq-pilot-20261110/report.md)
+
+### 5.6 Exploratory reference lookup and agentic RAG
+
+On all 1,037 development cases, BM25 top-five retrieval contained at
+least one complete annotated passage in 548 of the 614 evidence-bearing
+cases. Prioritizing the top clause's resolved reference targets under the
+same 6,000-byte excerpt cap yielded 546. Both covered every annotated
+span in 492 cases. The agent prototype can request a reference lookup,
+neighboring clauses, or a new search. A synthetic smoke case confirmed
+that it can request a second search and cite an exception found by
+that search. The development pilot measures actual excerpt disclosure
+and verdict quality. Offline replay of the matched fixed lookup policy
+raised evidence coverage from 333 to 451 of 614 annotated development
+pairs. At a separate 2,000-byte excerpt budget, reranked hybrid retrieved
+contradiction evidence in 43/95 cases versus 32/95 for BM25. At 6,000
+bytes both reached 70/95. These runs used different parser and packing
+settings and report evidence coverage. The live pilot completed 14
+development pairs. Document-level DeBERTa, top-five RAG, deterministic
+lookup, and agentic lookup got 12, 9, 7, and 6 verdicts correct,
+respectively. Contradiction recall was 4/6, 4/6, 3/6, and 2/6. The agent
+requested no follow-up on the eight cases selected for missing evidence
+and got all eight wrong. It sent 15,523 excerpt bytes versus 70,349 for
+deterministic lookup. Neither recovered a DeBERTa error. These observations
+are limited to one targeted development pilot.
+[Live pilot](../results/reference-rag-dev/hard_live.json)
+[Hard-case audit](../results/reference-rag-dev/hard_audit.json)
+· [Excerpt budget results](../results/reference-rag-dev/context_budget.json)
+[Retrieval audit](../results/reference-rag-dev/retrieval.json)
+· [Live tool trace](../results/reference-rag-dev/live_tool_smoke.json)
+
+## 6. Discussion
+
+A confident prediction from one retrieved clause can become an erroneous
+verdict about the whole contract. This matters especially for Not Mentioned:
+an irrelevant clause may contain no evidence while another part of the
+contract settles the question. Additional retrieval made more annotated
+evidence visible, but the confidence-only rescue rule also replaced
+correct Not Mentioned verdicts. Better evidence selection and a reliable
+way to combine evidence across clauses are both needed.
+
+With the classifier fixed, BM25 improved overall accuracy and recovered
+more gold Not Mentioned cases than the other tested rankings. Reranked
+Hybrid led on visible rank-one evidence and contradiction recall.
+Retrieval quality should therefore be assessed alongside the verdicts
+for each class. The multi-clause comparison will test whether these
+rankings also improve decisions when the model uses several clauses.
+
+The prepared-input result and the exploratory calibration check suggest
+that confidence should be measured on the inputs the gate actually sees.
+The 51-case pilot demonstrates the cost of accepting high-confidence
+errors in that sample. Whether a revised gate preserves accuracy while
+saving calls remains a held-out question. A final comparison should track
+contradiction recall and false Not Mentioned verdicts alongside overall
+accuracy and call rate.
 
 ## 7. Limitations
 
-- Evaluated only on ContractNLI (NDAs); generalization to other contract
-  types (leases, vendor agreements, employment contracts) is untested.
-- ContractNLI's ~600-contract scale is small relative to typical deep
-  learning training sets, constraining how well the fine-tuned classifier
-  can be expected to generalize.
-- The system is a decision-support and triage tool, not a replacement for
-  legal review by a qualified professional.
-- Overall pipeline quality depends on retrieval quality — a missed clause
-  cannot be reasoned over regardless of classifier or LLM quality
-  downstream.
-- Confidence-based routing assumes the classifier's confidence is
-  well-calibrated; this assumption was checked, not presumed, and (per
-  Section 5.2) found not to hold under deployment conditions as currently
-  trained — reported honestly rather than omitted.
-- The deployment-condition calibration measurement (5.2) is itself a
-  preliminary sample (20 of 123 test documents); the full test split has
-  not yet been run.
+- ContractNLI uses 17 fixed hypotheses on NDAs. Other contract types and novel hypotheses remain untested.
+- Evidence visibility measures complete annotated spans. A visible span may be insufficient by itself, and a retrieved clause without an exact annotated match may still contain relevant text.
+- The annotated-input rerun selects errors and uses information unavailable during deployment. It estimates how often those errors change under prepared evidence.
+- Several variants were compared on development data. The reported intervals describe those paired development comparisons. The 20 explored test contracts and prior test-set retrieval diagnostic must be disclosed in the final protocol.
+- Benchmark input is supplied contract text, whereas the app receives PDFs. The small A/B/C pilot uses hosted Groq. It provides no evidence for fully local deployment or production latency.
 
-## 8. Conclusion **[PENDING — write last, once 5/6 are final]**
+## 8. Conclusion (development findings)
+
+The current rank-one gate accepts many incorrect verdicts with high
+confidence. Annotated evidence resolves many of those errors. On
+development data, BM25 gave the highest rank-one accuracy and reranked
+Hybrid caught the most contradictions. Multi-clause verdict evaluation
+and the held-out accuracy and LLM-call comparison remain pending.
 
 ---
 
-## Notes for whoever finishes this draft
-
-- Every number above is either already verified (5.1, 5.2) or explicitly
-  marked pending (5.3, 5.4, abstract, conclusion). Do not fill a pending
-  slot with anything other than a real run's output.
-- If the full paper-grade run confirms the calibration problem persists at
-  scale, the honest framing is: "we built the mechanism, checked
-  calibration rigorously under both idealized and deployment conditions,
-  and found it currently fails to hold under deployment — this is a
-  negative-but-legitimate result per the project's own definition of done
-  (Project Guide §9.1), and future work is to retrain with
-  deployment-realistic premises."
-- Full reference details per paper are in `researchpaper_claude/notes/`.
+**Draft checklist before submission.** Verify the original training input
+construction and related-work positioning. Freeze the evaluation protocol,
+including prompts and contract grouping, before the final held-out run.
+Replace provisional claims only when the matched results are available.

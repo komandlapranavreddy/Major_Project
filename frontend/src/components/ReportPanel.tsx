@@ -233,19 +233,19 @@ function ResultState({ result, onCitationClick }: { result: ReportResult; onCita
               )}
               title={
                 result.source === 'classifier'
-                  ? 'Resolved directly by the triage classifier — no LLM call needed'
-                  : 'Escalated to the LLM for deeper reasoning'
+                  ? (result.model ? `${result.model} reviewed the full contract` : 'Resolved directly by the triage classifier')
+                  : 'Reviewed by the LLM'
               }
             >
               {result.source === 'classifier' ? (
                 <>
                   <Zap className="h-3 w-3" />
-                  Classifier
+                  {result.model ?? 'Classifier'}
                 </>
               ) : (
                 <>
                   <Brain className="h-3 w-3" />
-                  LLM-verified
+                  LLM review
                 </>
               )}
             </span>

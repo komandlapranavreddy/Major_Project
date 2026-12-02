@@ -1,9 +1,24 @@
+> Current product update, 30 November 2026. See [Latest product and engineering handoff](CURRENT_PRODUCT_HANDOFF.md) for the Quick and Full NDA reviews, saved reviews, chatbot, UI changes, benchmarks, verification and open work. Older material in this file is historical where it conflicts.
+
 # EdgeLegal: Confidence-Routed Legal Contradiction Detection
+
+**November implementation update.** Whole-contract DeBERTa is the leading verified classifier. The opt-in lookup agent has a development protocol that measures verdicts, citations, and text sent to Groq. See the [current research status](EdgeLegal_Progress.md#reference-lookup-and-agentic-rag).
 ## Project Guide — Scoped Implementation & Research Plan
 
+**Plan update (2026-11-13).** This guide preserves the original scope and
+definition of done. Development work now includes the completed parser,
+evidence visibility, override, reference lookup, and retrieval comparisons.
+BM25 and reranked Hybrid are candidates for comparison with the pending
+multi-clause classifier. Full A/B/C remains paused until a candidate,
+provider, and scoring protocol are selected. The implemented Config B
+uses general NLI DeBERTa. See [current research progress](EdgeLegal_Progress.md)
+and the [experiment report](../results/oversized-clause-dev/report.md).
 ---
 
 ## 1. Problem Statement
+
+For the current implementation, reproducible run artifacts, and live
+setup, see [project completion progress](EdgeLegal_Progress.md#project-completion-priorities).
 
 Legal contract review — checking whether clauses within a contract (or against standard obligations) are consistent, contradictory, or silent — is manual, slow, and expensive. Retrieval-Augmented Generation (RAG) systems built on Large Language Models (LLMs) can automate this, but a pure LLM-driven pipeline has a specific, measurable inefficiency: **every single clause comparison, including trivially obvious ones, requires a full LLM inference call.** On long contracts, or when checking many clauses against many standard obligations, this cost compounds and dominates system latency — especially in privacy-preserving deployments that require a local (non-cloud) LLM, where compute is limited by design.
 
@@ -193,6 +208,57 @@ All three run on the **same test split**, same confidence threshold selection pr
 
 ---
 
+### 6.4 Proposed held-out protocol (2026-11-10)
+
+**Freeze the experiment before scoring.** Use the 423 training contracts for
+fitting and the 61 development contracts for choosing the candidate, its
+features, and its routing policy. Record the commit, checkpoint, retriever,
+prompt, LLM model and provider, decoding settings, and evaluation script
+before starting. The November run freezes epoch-three document-level
+DeBERTa and Groq `openai/gpt-oss-20b` at temperature zero. The
+[matched run manifest](../results/held-out-routing/manifest.json) records
+the checkpoint, prompt source, and threshold. The
+[progress log](EdgeLegal_Progress.md#project-completion-priorities)
+records the document-only result and provider-run status.
+
+**Evaluation cohort.** Use the 103 remaining test contracts (1,751 pairs)
+for the primary comparison. Exclude the 20 contract IDs in the saved
+[September diagnostic](../results/C_finetuned_triage_20260927T143308+0000.json).
+Report results for those 20 separately if run. Disclose that an earlier
+retrieval-only diagnostic covered the full official split, so the primary
+cohort was previously used for retrieval inspection.
+
+**Comparison.** Run the same retriever, prompt, and LLM on the same cases.
+Use no classifier hint in the LLM prompt. Compare A (always call the LLM),
+C (fine-tuned classifier with the existing 0.95 gate), and the proposed
+router. Include B (off-the-shelf DeBERTa NLI with the same 0.95 gate) for
+the original three-way comparison. To isolate routing, also compare C's
+confidence ranking with the proposed routing score at a fixed budget of
+at most 80% of cases (1,400 calls on the primary cohort). Rank cases for
+escalation without their gold labels. Break ties by contract ID and
+hypothesis ID. Use the same underlying classifier verdict for both rules
+in that matched-budget comparison. If the candidate changes the verdict
+model as well, report that separately as an end-to-end comparison.
+
+**Calls and failures.** Save one LLM verdict per unique prompt and settings
+and reuse it across arms for the primary quality comparison. Report logical
+calls per arm separately from actual requests, retries, and token use.
+Cache hits cannot stand in for live latency. Count unresolved predictions
+as errors in the primary comparison and report failures by arm.
+
+**Decision criteria.** Report accuracy, contradiction recall, gold
+Not Mentioned recall, and call rate with raw counts. Use paired 95%
+bootstrap intervals by resampling entire contracts, preserving paired
+predictions. For a claim that the candidate preserves accuracy while
+saving calls, require at least 20% fewer logical calls than A and a lower
+confidence bound for the candidate-minus-A accuracy difference above −2
+percentage points. Also require the point estimate for contradiction
+recall to be no more than 5 percentage points below A and report its interval.
+These are proposed project thresholds. Lock them before the held-out run.
+If the data do not meet them, report the measured trade-off.
+
+---
+
 ## 7. Literature Positioning (Brief)
 
 - **ContractNLI** (Koreeda & Manning, EMNLP Findings 2021) — the source dataset and original Span-NLI-BERT baseline.
@@ -224,4 +290,4 @@ The project is considered complete and ready to write up when:
 4. Results — including any negative or mixed findings — are written up honestly, with variance/significance reported, not just best-case numbers.
 5. Limitations (Section 8) are stated explicitly in the final report, not omitted.
 
-This document is the single source of truth for scope. If a new idea or extension comes up mid-project, check it against Sections 2 and 6 first — if it doesn't fit inside the frozen scope, it goes into Future Work, not into the current build.
+This document records the original research scope. See [current research progress](EdgeLegal_Progress.md) for implementation decisions and changes in experiment order. If a new idea or extension comes up mid-project, check it against Sections 2 and 6 first — if it doesn't fit inside the frozen scope, it goes into Future Work, not into the current build.

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-brand text-white shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:brightness-110 active:brightness-95",
+          "bg-gradient-brand text-white shadow-sm hover:brightness-110 active:brightness-95",
         secondary:
           "glass text-foreground hover:bg-black/5 dark:hover:bg-white/[0.08]",
         ghost:

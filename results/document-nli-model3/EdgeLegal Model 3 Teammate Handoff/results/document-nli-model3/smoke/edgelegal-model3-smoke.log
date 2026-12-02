@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":8.958271487,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.958316453,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.958323312,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.95832732,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.578647451,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.578679912,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.57868752,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.578695762,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.80106151,"data":"GPU: Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":10.801092313,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":10.8019903,"data":"Saving Model 3 outputs to: /kaggle/working/model3-seed2026-stride192\n"}
+,{"stream_name":"stdout","time":34.480091999,"data":"Still running (0.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":46.096937718,"data":"Downloading pinned ContractNLI data.\n"}
+,{"stream_name":"stdout","time":53.241469954,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":62.136838451,"data":"\n"}
+,{"stream_name":"stdout","time":62.597687041,"data":"Loading weights:   0%|          | 0/394 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":62.69778375,"data":"Loading weights:   1%|▏         | 5/394 [00:00\u003c00:35, 10.81it/s]\n"}
+,{"stream_name":"stdout","time":62.74787023,"data":"Loading weights:  86%|████████▌ | 339/394 [00:00\u003c00:00, 790.88it/s]\n"}
+,{"stream_name":"stdout","time":62.748887653,"data":"Loading weights: 100%|██████████| 394/394 [00:00\u003c00:00, 639.01it/s]\n"}
+,{"stream_name":"stdout","time":82.750727926,"data":"Still running (1.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":102.750364977,"data":"Still running (1.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":122.752890195,"data":"Still running (1.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":142.752440508,"data":"Still running (2.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":162.755183651,"data":"Still running (2.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":182.754964234,"data":"Still running (2.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":202.758819747,"data":"Still running (3.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":222.757460933,"data":"Still running (3.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":242.76011075,"data":"Still running (3.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":262.759849771,"data":"Still running (4.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":275.708906006,"data":"Train 96/96 in 210s\n"}
+,{"stream_name":"stdout","time":286.317545211,"data":"Train 1/1 in 11s\n"}
+,{"stream_name":"stdout","time":306.321468171,"data":"Still running (4.9 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":312.341358123,"data":"Dev 32/32 in 26s\n"}
+,{"stream_name":"stdout","time":312.341951191,"data":"{\n"}
+,{"stream_name":"stdout","time":312.34300034,"data":"  \"passed\": true,\n"}
+,{"stream_name":"stdout","time":312.344104413,"data":"  \"timed_training_cases\": 96,\n"}
+,{"stream_name":"stdout","time":312.345242709,"data":"  \"training\": {\n"}
+,{"stream_name":"stdout","time":312.346354964,"data":"    \"cases\": 96,\n"}
+,{"stream_name":"stdout","time":312.347676333,"data":"    \"mean_loss\": 1.5039077724019687,\n"}
+,{"stream_name":"stdout","time":312.34909539,"data":"    \"optimizer_updates\": 12,\n"}
+,{"stream_name":"stdout","time":312.350110169,"data":"    \"overflow_skipped_updates\": 0,\n"}
+,{"stream_name":"stdout","time":312.351160671,"data":"    \"max_windows\": 32,\n"}
+,{"stream_name":"stdout","time":312.352302208,"data":"    \"elapsed_seconds\": 209.68599165,\n"}
+,{"stream_name":"stdout","time":312.35330816,"data":"    \"peak_allocated_gib\": 9.711953163146973,\n"}
+,{"stream_name":"stdout","time":312.357903768,"data":"    \"peak_reserved_gib\": 10.048828125,\n"}
+,{"stream_name":"stdout","time":312.357919967,"data":"    \"total_gib\": 14.56219482421875\n"}
+,{"stream_name":"stdout","time":312.357925865,"data":"  },\n"}
+,{"stream_name":"stdout","time":312.357944402,"data":"  \"longest_contract\": 622,\n"}
+,{"stream_name":"stdout","time":312.35858877,"data":"  \"stress\": {\n"}
+,{"stream_name":"stdout","time":312.359509704,"data":"    \"cases\": 1,\n"}
+,{"stream_name":"stdout","time":312.360472939,"data":"    \"mean_loss\": 1.327385425567627,\n"}
+,{"stream_name":"stdout","time":312.361346409,"data":"    \"optimizer_updates\": 1,\n"}
+,{"stream_name":"stdout","time":312.362142055,"data":"    \"overflow_skipped_updates\": 0,\n"}
+,{"stream_name":"stdout","time":312.362966466,"data":"    \"max_windows\": 37,\n"}
+,{"stream_name":"stdout","time":312.363825071,"data":"    \"elapsed_seconds\": 10.60533352799996,\n"}
+,{"stream_name":"stdout","time":312.364605783,"data":"    \"peak_allocated_gib\": 9.711953163146973,\n"}
+,{"stream_name":"stdout","time":312.365396032,"data":"    \"peak_reserved_gib\": 10.048828125,\n"}
+,{"stream_name":"stdout","time":312.366222423,"data":"    \"total_gib\": 14.56219482421875\n"}
+,{"stream_name":"stdout","time":312.367175292,"data":"  },\n"}
+,{"stream_name":"stdout","time":312.36813248,"data":"  \"timed_dev_cases\": 32,\n"}
+,{"stream_name":"stdout","time":312.368922677,"data":"  \"development\": {\n"}
+,{"stream_name":"stdout","time":312.369889549,"data":"    \"cases\": 32,\n"}
+,{"stream_name":"stdout","time":312.370936334,"data":"    \"mean_loss\": null,\n"}
+,{"stream_name":"stdout","time":312.371363452,"data":"    \"optimizer_updates\": 0,\n"}
+,{"stream_name":"stdout","time":312.37219452,"data":"    \"overflow_skipped_updates\": 0,\n"}
+,{"stream_name":"stdout","time":312.372986647,"data":"    \"max_windows\": 20,\n"}
+,{"stream_name":"stdout","time":312.373783783,"data":"    \"elapsed_seconds\": 25.973031349000053,\n"}
+,{"stream_name":"stdout","time":312.374614083,"data":"    \"peak_allocated_gib\": 9.711953163146973,\n"}
+,{"stream_name":"stdout","time":312.375485234,"data":"    \"peak_reserved_gib\": 10.048828125,\n"}
+,{"stream_name":"stdout","time":312.376293223,"data":"    \"total_gib\": 14.56219482421875\n"}
+,{"stream_name":"stdout","time":312.377105504,"data":"  }\n"}
+,{"stream_name":"stdout","time":312.377903869,"data":"}\n"}
+,{"stream_name":"stderr","time":318.60717349,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":318.607202398,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":318.752584928,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":318.752609244,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":319.509121918,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":319.587449719,"data":"[NbConvertApp] Writing 43103 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":322.237918797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":322.753460218,"data":"[NbConvertApp] Writing 325715 bytes to __results__.html\n"}
+]

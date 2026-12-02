@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "timed_training_cases": 96,
+  "training": {
+    "cases": 96,
+    "mean_loss": 1.5039077724019687,
+    "optimizer_updates": 12,
+    "overflow_skipped_updates": 0,
+    "max_windows": 32,
+    "elapsed_seconds": 209.68599165,
+    "peak_allocated_gib": 9.711953163146973,
+    "peak_reserved_gib": 10.048828125,
+    "total_gib": 14.56219482421875
+  },
+  "longest_contract": 622,
+  "stress": {
+    "cases": 1,
+    "mean_loss": 1.327385425567627,
+    "optimizer_updates": 1,
+    "overflow_skipped_updates": 0,
+    "max_windows": 37,
+    "elapsed_seconds": 10.60533352799996,
+    "peak_allocated_gib": 9.711953163146973,
+    "peak_reserved_gib": 10.048828125,
+    "total_gib": 14.56219482421875
+  },
+  "timed_dev_cases": 32,
+  "development": {
+    "cases": 32,
+    "mean_loss": null,
+    "optimizer_updates": 0,
+    "overflow_skipped_updates": 0,
+    "max_windows": 20,
+    "elapsed_seconds": 25.973031349000053,
+    "peak_allocated_gib": 9.711953163146973,
+    "peak_reserved_gib": 10.048828125,
+    "total_gib": 14.56219482421875
+  }
+}

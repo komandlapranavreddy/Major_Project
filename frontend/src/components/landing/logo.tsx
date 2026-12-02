@@ -21,7 +21,7 @@ export function LogoMark({ className }: LogoMarkProps) {
       <rect x="3.5" y="3.5" width="15.5" height="3" rx="1.5" fill="white" />
       <rect x="3.5" y="17.5" width="15.5" height="3" rx="1.5" fill="white" />
       <rect x="3.5" y="10.5" width="8" height="3" rx="1.5" fill="white" fillOpacity="0.55" />
-      <rect x="13.7" y="9.1" width="6.8" height="3" rx="1.5" fill="#67e8f9" />
+      <rect x="13.7" y="9.1" width="6.8" height="3" rx="1.5" fill="#b8d8c7" />
     </svg>
   );
 }
@@ -37,7 +37,7 @@ export function Logo({ className, markClassName, showWordmark = true }: LogoProp
     <div className={cn("flex items-center gap-2.5", className)}>
       <div
         className={cn(
-          "flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-brand shadow-md shadow-primary/30",
+          "flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-brand shadow-sm",
           markClassName
         )}
       >

@@ -50,9 +50,9 @@ export function Spotlight({ className }: SpotlightProps) {
           y2="1"
           gradientUnits="objectBoundingBox"
         >
-          <stop stopColor="#a78bfa" />
-          <stop offset="0.5" stopColor="#22d3ee" />
-          <stop offset="1" stopColor="#a78bfa" stopOpacity="0" />
+          <stop stopColor="#6a9b83" />
+          <stop offset="0.5" stopColor="#537f6c" />
+          <stop offset="1" stopColor="#6a9b83" stopOpacity="0" />
         </linearGradient>
       </defs>
     </svg>

@@ -1,0 +1,190 @@
+{
+  "original": {
+    "duration": {
+      "value": "3 years",
+      "citation": {
+        "id": "duration",
+        "text": "These obligations continue for three years from the date of disclosure.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          224.10000610351562,
+          433.5079040527344,
+          240.58799743652344
+        ]
+      },
+      "note": null
+    },
+    "start": {
+      "value": "Date of disclosure",
+      "citation": {
+        "id": "duration",
+        "text": "These obligations continue for three years from the date of disclosure.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          224.10000610351562,
+          433.5079040527344,
+          240.58799743652344
+        ]
+      },
+      "note": null
+    },
+    "schedule": {
+      "value": "Schedule A referenced",
+      "citation": {
+        "id": "schedule",
+        "text": "The return and deletion process is set out in Schedule A.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          340.1000061035156,
+          363.4879150390625,
+          356.5880126953125
+        ]
+      },
+      "note": "No matching schedule heading was found in the supplied PDF."
+    },
+    "facts": [
+      {
+        "id": "parties",
+        "label": "Parties",
+        "value": "Alder Studio and Northstar Labs",
+        "citation": {
+          "id": "parties",
+          "text": "A fictional agreement between Alder Studio and Northstar Labs.",
+          "page": 1,
+          "bbox": [
+            62.0,
+            129.1750030517578,
+            372.5959777832031,
+            144.28900146484375
+          ]
+        },
+        "note": null
+      },
+      {
+        "id": "effective_date",
+        "label": "Effective date",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "governing_law",
+        "label": "Governing law",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "notice",
+        "label": "Notice period",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "payment",
+        "label": "Payment terms",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      }
+    ]
+  },
+  "revised": {
+    "duration": {
+      "value": "1 year",
+      "citation": {
+        "id": "duration",
+        "text": "These obligations continue for one year from the date of disclosure.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          224.10000610351562,
+          420.1759033203125,
+          240.58799743652344
+        ]
+      },
+      "note": null
+    },
+    "start": {
+      "value": "Date of disclosure",
+      "citation": {
+        "id": "duration",
+        "text": "These obligations continue for one year from the date of disclosure.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          224.10000610351562,
+          420.1759033203125,
+          240.58799743652344
+        ]
+      },
+      "note": null
+    },
+    "schedule": {
+      "value": "Schedule A referenced",
+      "citation": {
+        "id": "schedule",
+        "text": "The return and deletion process is set out in Schedule A.",
+        "page": 2,
+        "bbox": [
+          62.0,
+          340.1000061035156,
+          363.4879150390625,
+          356.5880126953125
+        ]
+      },
+      "note": "No matching schedule heading was found in the supplied PDF."
+    },
+    "facts": [
+      {
+        "id": "parties",
+        "label": "Parties",
+        "value": "Alder Studio and Northstar Labs",
+        "citation": {
+          "id": "parties",
+          "text": "A fictional agreement between Alder Studio and Northstar Labs.",
+          "page": 1,
+          "bbox": [
+            62.0,
+            129.1750030517578,
+            372.5959777832031,
+            144.28900146484375
+          ]
+        },
+        "note": null
+      },
+      {
+        "id": "effective_date",
+        "label": "Effective date",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "governing_law",
+        "label": "Governing law",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "notice",
+        "label": "Notice period",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      },
+      {
+        "id": "payment",
+        "label": "Payment terms",
+        "value": null,
+        "citation": null,
+        "note": "No explicit value was identified in the supplied text."
+      }
+    ]
+  }
+}

@@ -91,7 +91,7 @@ _RE_SECTION_START = re.compile(
     r"(?m)^(\d{1,3}(?:\.\d{1,3})*\.?\s+|\s*(?:WHEREAS|NOW,?\s+THEREFORE|IN\s+WITNESS|RECITALS?)\b)"
 )
 
-# Minimum / maximum thresholds (used for flagging only — not for splitting)
+# Size thresholds for fragment merging and opt-in oversized splitting.
 MIN_CLAUSE_CHARS = 20
 MAX_CLAUSE_CHARS = 2000
 
@@ -216,7 +216,31 @@ def _merge_short_fragments(chunks: list[str]) -> list[str]:
     return result
 
 
-def segment_clauses(pages: list[PageBlock]) -> list[Clause]:
+def _oversized_chunk_starts(text: str) -> list[int]:
+    """Return cut positions, preferring the last sentence end within the limit."""
+    sentence_ends = [match.start() for match in re.finditer(r"(?<=[.!?])\s+", text)]
+    starts = [0]
+    while len(text) - starts[-1] > MAX_CLAUSE_CHARS:
+        start = starts[-1]
+        limit = start + MAX_CLAUSE_CHARS
+        end = max((end for end in sentence_ends if start < end <= limit), default=0)
+        if not end:
+            whitespace = list(re.finditer(r"\s+", text[start:limit + 1]))
+            end = start + whitespace[-1].start() if whitespace else limit
+            if end == start:
+                end = limit
+        while end < len(text) and text[end].isspace():
+            end += 1
+        if end < len(text):
+            starts.append(end)
+        else:
+            break
+    return starts
+
+
+def segment_clauses(
+    pages: list[PageBlock], *, split_oversized: bool = False,
+) -> list[Clause]:
     """
     Split a list of PageBlocks into clause-level Clause units.
 
@@ -226,7 +250,8 @@ def segment_clauses(pages: list[PageBlock]) -> list[Clause]:
       - Lines that open a recital block (WHEREAS, NOW THEREFORE, ...)
 
     Short orphan fragments (<20 chars) are merged into their neighbor.
-    No splitting occurs at arbitrary character limits.
+    With split_oversized enabled, long clauses are split at sentence or
+    whitespace boundaries where possible.
 
     Args:
         pages: List of PageBlock objects (from pdf_extractor or synthetic).
@@ -275,7 +300,7 @@ def segment_clauses(pages: list[PageBlock]) -> list[Clause]:
     clauses: list[Clause] = []
     char_cursor = 0
 
-    for idx, chunk_text in enumerate(merged_chunks):
+    for chunk_text in merged_chunks:
         # Approximate character position of this chunk in the full text
         pos = full_text.find(chunk_text[:40], char_cursor)
         if pos == -1:
@@ -286,13 +311,24 @@ def segment_clauses(pages: list[PageBlock]) -> list[Clause]:
         first_line = chunk_text.split("\n")[0]
         heading = detect_section_heading(first_line) or ""
 
-        clause = Clause(
-            id=f"clause_{idx:04d}",
-            text=chunk_text,
-            page_num=_page_for_offset(pos),
-            section_heading=heading,
-        )
-        clauses.append(clause)
+        starts = _oversized_chunk_starts(chunk_text) if split_oversized else [0]
+        source_cursor = pos
+        for start, end in zip(starts, starts[1:] + [len(chunk_text)]):
+            text = chunk_text[start:end].rstrip()
+            page_offset = pos
+            if len(starts) > 1:
+                # Merging can replace an original paragraph break with a single
+                # newline. Locate each child in source order ignoring that change.
+                pattern = r"\s+".join(re.escape(word) for word in text.split())
+                match = re.compile(pattern).search(full_text, source_cursor)
+                page_offset = match.start() if match else pos + start
+                source_cursor = match.end() if match else page_offset + len(text)
+            clauses.append(Clause(
+                id=f"clause_{len(clauses):04d}",
+                text=text,
+                page_num=_page_for_offset(page_offset),
+                section_heading=heading,
+            ))
 
     if not clauses:
         # Real failure mode: a scanned PDF with no text layer produces empty

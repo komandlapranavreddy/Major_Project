@@ -29,6 +29,17 @@ CREATE TABLE IF NOT EXISTS analyses (
 );
 CREATE INDEX IF NOT EXISTS idx_analyses_created_at ON analyses(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_analyses_document_id ON analyses(document_id);
+CREATE TABLE IF NOT EXISTS saved_nda_reviews (
+    doc_id TEXT PRIMARY KEY,
+    filename TEXT NOT NULL,
+    checklist_name TEXT NOT NULL,
+    checklist_version TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    check_count INTEGER NOT NULL,
+    failed_count INTEGER NOT NULL,
+    snapshot_json TEXT NOT NULL
+);
 """
 
 # Documents uploaded before history existed have no stored filename.

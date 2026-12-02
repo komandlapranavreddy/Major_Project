@@ -1,0 +1,16 @@
+{
+  "next_epoch": 1,
+  "cases_consumed": 640,
+  "training": {
+    "cases": 640,
+    "mean_loss": 1.3430924608372152,
+    "optimizer_updates": 80,
+    "overflow_skipped_updates": 0,
+    "max_windows": 37,
+    "elapsed_seconds": 1330.025474627,
+    "peak_allocated_gib": 9.98323678970337,
+    "peak_reserved_gib": 10.546875,
+    "total_gib": 14.56219482421875
+  },
+  "completed_epochs": []
+}

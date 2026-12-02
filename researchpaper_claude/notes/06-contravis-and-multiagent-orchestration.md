@@ -20,19 +20,4 @@ Pinle Qin (2025). Proceedings of the 2025 5th International Conference on Big Da
 Artificial Intelligence and Risk Management (ICBAR 2025), Dongguan, China.
 - DOI: https://doi.org/10.1145/3800227.3800266
 
-**Could not get the idea — the publisher deliberately withheld even the abstract.**
-I checked both ACM's own page (403) and the Semantic Scholar API (which explicitly
-returned: "the following paper fields have been elided by the publisher: abstract").
-So this isn't a fetch failure I can work around — ACM has not made this abstract public
-through any channel I can reach. All I have is title + authors + venue + DOI.
-
-**What you need from it:** The title alone is the closest match to EdgeLegal's exact
-premise found anywhere in this search — "local LLMs," "resource constraints," "contract
-review," "multi-agent," all four at once. Because I can't tell you what's actually inside
-it, this is the one paper on this list you or your advisor should personally track down
-(institutional library / ACM DL subscription / interlibrary loan) before finalizing
-related work — I'd treat it as unresolved risk, not a confirmed non-issue.
-
-Side note: ICBAR is a broad-scope, moderately-selective ACM conference series — a useful
-data point that this kind of work (local-LLM-constrained legal contract systems) gets
-published at exactly the tier of Scopus-indexed venue you're likely aiming for.
+**Updated 22 November 2026.** The publisher now exposes the methods and evaluation. An et al. decompose manufacturing-contract review into risk dimensions, retrieve from an enterprise knowledge base and fuse specialist agents' outputs. They compare against single-agent controls on 300 synthetic contracts. Their workstation used four RTX 3090 GPUs. This is direct prior art for on-premise agentic contract review under resource constraints. EdgeLegal evaluates a three-way verdict on public NDAs and can test the evidence retained in the selected citation with cached outputs. [Publisher article, §§3–4](https://doi.org/10.1145/3800227.3800266)

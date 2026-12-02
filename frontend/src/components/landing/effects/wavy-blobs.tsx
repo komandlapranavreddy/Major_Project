@@ -11,21 +11,21 @@ const BLOBS = [
     top: "-15%",
     left: "-8%",
     duration: 20,
-    className: "bg-gradient-to-br from-violet-500/30 to-fuchsia-500/10",
+    className: "bg-gradient-to-br from-emerald-600/20 to-stone-500/10",
   },
   {
     size: 460,
     top: "10%",
     left: "62%",
     duration: 26,
-    className: "bg-gradient-to-br from-cyan-400/25 to-blue-500/10",
+    className: "bg-gradient-to-br from-emerald-500/15 to-stone-500/10",
   },
   {
     size: 420,
     top: "55%",
     left: "18%",
     duration: 23,
-    className: "bg-gradient-to-br from-fuchsia-500/20 to-violet-400/10",
+    className: "bg-gradient-to-br from-stone-500/15 to-emerald-700/10",
   },
 ];
 

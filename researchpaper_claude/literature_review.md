@@ -1,117 +1,85 @@
-# EdgeLegal — Literature Review & Gap Analysis
+# EdgeLegal literature review and research decisions
 
-Compiled 2026-09-25 via web search (WebSearch/WebFetch) across arXiv, ACL Anthology, IEEE
-Xplore, ACM Digital Library, SpringerLink, and Semantic Scholar. See `search_log.md` for
-what was searched and a note on coverage limits. Per-paper detail is in `notes/` — read
-`notes/03-legalwiz-CLOSEST-COMPETITOR.md` first if you only read one file.
+Updated 22 November 2026. **Recommended paper question: When EdgeLegal gets an NDA verdict right, how much supporting evidence survives the step from the model's best window to the passage shown to the reviewer? Can local retrieval recover it within the same reading budget?**
 
-## The honest headline
+The project already has a frozen classifier, annotated contract spans, saved predictions, a citation selector and a working PDF viewer. These make it possible to hold the verdict fixed and study an independently measurable failure. The contribution would be an empirical result, a reproducible selector comparison and a checked review interface. A claim of a new model, first use of legal RAG or first measurement of contract attribution would be contradicted by earlier work.
 
-The core mechanism — a small classifier's confidence gates whether a case is accepted
-directly or escalated to an LLM — is **not new in the abstract**. It exists in general ML
-(LLM cascades, confidence-based early exit, Adaptive-RAG) and has already been applied
-once specifically to legal contradiction detection: **LegalWiz** (Oct 2025) uses NLI
-confidence to gate escalation to GPT-4o for contradiction detection in legal documents.
-If you didn't know about LegalWiz before writing your related work section, a reviewer
-would have found it for you, and that's a much worse way to find out.
+## What the local papers establish
 
-## Follow-up (2026-09-29)
+**Coverage.** The research directory contains 14 PDFs representing 12 distinct works. SHA-256 comparison found two identical pairs: the two LegalWiz copies, and the two copies of Gokul et al. The project report, demo NDA and hypothesis playbook elsewhere in the workspace are project materials. The ten earlier topic notes include additional references, several represented locally by links only. The table covers every distinct research PDF. The following section checks additional primary sources with direct bearing on the proposed contribution. This is a bounded literature review, not a systematic search of all publications.
 
-- The one paper flagged as inaccessible ("Multi-Agent Orchestration of Local
-  LLMs for Contract Review under Resource Constraints", ACM ICBAR 2025,
-  DOI 10.1145/3800227.3800266) is **still inaccessible** — ACM returns 403
-  to automated fetches on both `/doi/full/` and `/doi/pdf/`, and it isn't
-  indexed on Semantic Scholar yet. Confirmed real (not a phantom citation)
-  via the DOI resolving and being findable by title, but contents remain
-  unverified. Still a priority follow-up if anyone gets institutional ACM
-  access.
-- New adjacent paper found (published after the original 2026-09-25 search):
-  **ContraGen** ("A Multi-Agent Generation Framework for Enterprise
-  Contradictions Detection", arXiv:2510.03418, Oct 2025). Uses a hybrid
-  NLI+LLM "confidence-weighted scoring" mechanism for contradiction
-  detection — close in spirit but NOT the same gap: it's a synthetic-data
-  generation framework for general enterprise documents (HR/Finance/IT/
-  Legal-compliance across a fictional company), not ContractNLI or legal
-  contracts specifically; it weights/combines NLI+LLM scores rather than
-  gating (accept-or-escalate) on a frozen confidence threshold; and it
-  reports no ECE/calibration analysis. Worth one related-work sentence as
-  the closest *concurrent* work, not a threat to the gap claim.
+| Local paper and reading location | What the authors actually tested | What EdgeLegal has addressed, and what is still open |
+|---|---|---|
+| [Koreeda & Manning, ContractNLI](<Research-Papers/ContractNLI  A Dataset for Document-level Natural Language Inference.pdf>), §§3–5, Tables 3–8 | Document-level three-way inference on 607 NDAs, joint span identification and verdicts, segmentation, evidence aggregation and an oracle-evidence study. The paper analyzes exceptions, separated evidence and references to definitions. Table 3 also includes DeBERTa variants. | Our window-based model reaches 1,560/1,751 on our primary cohort. We tracked 51 missed contradictions and located complete evidence in many of their top windows. The new question concerns how much is lost when one window becomes one clickable clause. Treat their evidence ranking metrics and our single-quote coverage separately. |
+| [Mantravadi et al., LegalWiz](<Research-Papers/LegalWiz.pdf>), §§3.2, 5–6 | Generates synthetic legal-style documents with six types of injected contradiction, mines sentence pairs using NLI and escalates predicted contradictions or uncertain pairs to GPT-4o. Its hybrid mining score concerns that constructed task. | Confidence gating and agent orchestration have direct precedent. We have real annotated NDA/hypothesis pairs and a frozen local decision path. The matched hosted comparison remains incomplete. Synthetic self-conflicts, mined sentence pairs and NDA verdicts have different units of evaluation. |
+| [Reuter et al., Towards Reliable Retrieval in RAG Systems for Large Legal Datasets](<Research-Papers/Reliable_Retrieval_Legal_RAG.pdf>), §§3.3, 5.2–5.4 | Attaches document summaries to chunks to reduce retrieval from the wrong contract in a multi-document pool. Their qualitative example shows that retrieval can reach the right document and still return irrelevant boilerplate. They evaluate retrieval in isolation. | Our reviewer starts from an identified upload, so wrong-document retrieval is already controlled by the task. Within that upload we can trace a correct verdict through the evidence window and clause selector. Generating a summary for every contract to fix document identity has weak justification here. |
+| [Bordia, Bonafide at LegalLens](<Research-Papers/Bonafide_DeBERTa_Legal_NLI.pdf>), §§3.2–5, Table 4 | Fine-tunes a lightweight DeBERTa-based encoder with synthetic paraphrases for complaint-to-case NLI. Reports 84.73% development macro F1 and 65.30% on the shared-task test leaderboard. | Small encoders for legal NLI predate EdgeLegal. Their labels and texts differ from NDAs. Their development/test difference motivates reporting splits and minority-class errors. A small independently reviewed paraphrase robustness test is feasible later. We have no result on arbitrary user-written questions. |
+| [Gokul et al., Contradiction Detection in RAG Systems](<Research-Papers/Contradiction Detection in RAG Systems.pdf>), §§4–9 | Constructs conflicts within, between and conditional on multiple documents. It separates detecting a conflict, classifying its type and locating the conflicting documents. Prompting and localization results depend on model and setting. | We check a stated hypothesis against one agreement. We can adopt their separation between decision and localization when evaluating returned citations. Our three-way NLI label supplies no gold label for two clauses conflicting with one another. |
+| [Cheng et al., ECON](<Research-Papers/ECON_Evidence_Conflicts.pdf>), RQ1–2 and limitations | Constructs and validates conflicting evidence for QA, then studies detection and how models choose among competing accounts. A model can favor one item without justifying its choice. The paper leaves domain-specific adaptation open. | A general rule and an overriding exception can jointly determine a contract verdict. We have examples of this behavior. A useful experiment can ask whether the selected evidence shows both pieces. Declaring every exception a contractual inconsistency would change the meaning of the task. |
+| [Chen et al., FrugalGPT](<Research-Papers/FrugalGPT  How to Use Large Language Models.pdf>), cascade design and §5 | Learns a sequence of services and stopping thresholds against a cost budget. Savings depend on the task, service prices and examples used to learn the cascade. | Our manifests and response cache separate case-level escalation decisions from unique provider requests. We can measure local coverage today. Accuracy after escalation, calls saved at matched accuracy and actual monetary savings require completed paired outcomes plus a specified price basis. |
+| [Ong et al., RouteLLM](<Research-Papers/ROUTELLM  LEARNING TO ROUTE LLMS WITH.pdf>), §§3.2, 5.1–5.5 | Uses preference data to route queries between stronger and weaker models. It compares routers with random allocation at a fixed call budget and shows transfer depends on the evaluation domain. | We applied the matched-budget idea to a different target, identifying missing contract evidence. Our trigger found 39 cases versus 37.0 expected from hypothesis-matched random selection. Learning whether an LLM would correct a verdict is a separate task requiring paired answers from both models. |
+| [Guo et al., On Calibration of Modern Neural Networks](<Research-Papers/On Calibration of Modern Neural Networks.pdf>), §§4–6 | Evaluates whether confidence agrees with empirical correctness and fits temperature scaling on validation scores. A monotonic change to confidence can change routing without changing the winning class. | An earlier clause-gate pilot included grouped recalibration. It does not validate the later document model’s confidence. A reliability analysis of frozen scores by class and contract is affordable. Fitting multiclass temperature scaling needs full logits or class probabilities, which the saved document development prediction file does not contain. |
+| [Maiya, OnPrem.LLM](<Research-Papers/OnPrem.LLM.pdf>), §§2–4 | Demonstrates an offline-capable document toolkit with local retrieval, model backends, source attribution and optional hosted services. It supplies a deployment pattern rather than a ContractNLI accuracy or leakage benchmark. | Our document-only benchmark used zero hosted inference calls. The RAG pilot recorded excerpt bytes. An offline network-blocked replay and an audit of actual outbound contract text could substantiate a narrow data-exposure claim. Fewer bytes alone cannot establish confidentiality or legal compliance. |
+| [Liu, Seedat & Ive, Modeling Disagreement in Automatic Data Labeling](<Research-Papers/Modeling disagreement in automatic data.pdf>), §§3–6 | Models uncertainty in automatically labeled radiology observations, including disagreement under distribution shift, and examines sparse Gaussian process estimates. Its measurements concern clinical labels. | Four of 12 deliberately selected missed NDA cases had ambiguous readings in an exploratory AI review. We can use independent reviewers and preserve disagreements. That sample cannot estimate dataset-wide label noise or justify changing benchmark labels. |
+| [Boussina et al., Development & Deployment of a Real-time Healthcare Predictive Analytics Platform](<Research-Papers/Development & Deployment of a Real-time Healthcare Predictive.pdf>), deployment and conclusions | Reports integrating predictions into a clinical system, including monitoring and connectivity interruptions at one institution. This is systems deployment evidence. | Our upload, citation and saved-report smoke tests establish that a demo path works. We can measure highlight accuracy, response latency and failure behavior on readable public PDFs. A clinical deployment paper provides no basis for legal accuracy or sustained production reliability. |
 
-## Where the genuine, currently-open gap actually is
+## Direct prior art beyond the local PDFs
 
-Confirmed from three independent angles — a general routing survey, the closest
-legal-specific competitor, and the closest adjacent legal-triage paper — that this
-specific combination has not been done:
+- **The closest task comparison is broader than LegalWiz.** PAKTON uses a multi-agent legal workflow and evaluates ContractNLI. Appendix G describes full contracts, oracle-style span inputs, 2,091 test cases and four A6000 GPUs for local experiments. For a reproducibility check I inspected the authors' released `resultsPAKTON.json`. Its ten full-contract agent entries each contain 1,991 integer predictions without case IDs in that file. The linked full-contract dataset expands to 2,091 test rows, and the authors' scoring code filters invalid model outputs when computing scores. A paired comparison needs a verified row map and common handling of unresolved predictions. Assuming which 100 rows differ would make a head-to-head claim unreliable. [PAKTON, Appendix G](https://aclanthology.org/2025.emnlp-main.403.pdf) · [Pinned prediction file](https://github.com/petrosrapto/PAKTON/blob/d0e4e2589effc13af15bdaa1b9a4c5ee19f5004c/Experiments%20and%20Evaluation/Frontend/public/contractNLI/results/resultsPAKTON.json) · [Authors' evaluator](https://github.com/petrosrapto/PAKTON/blob/d0e4e2589effc13af15bdaa1b9a4c5ee19f5004c/Experiments%20and%20Evaluation/Quantitative/Classification%20Performance%20-%20ContractNLI/experimentsLibrary/src/experimentsLibrary/evaluation.py)
+- **Attribution and abstention on this exact benchmark already exist.** Buchmann et al. compare citation and post-hoc retrieval, map ContractNLI spans to paragraphs, report evidence F1 and test evidence quality as a signal for selective prediction. Another study prompts LLMs to extract verbatim ContractNLI evidence, restricts the NLI comparison to positive evidence-bearing classes, and separately studies internal master agreements and amendments. EdgeLegal can measure the incremental loss at one specific step in a three-class product and validate what reviewers actually see. [Attribute or Abstain, §§4–5 and Appendix B](https://aclanthology.org/2024.emnlp-main.463/) · [Enhancing Contract Negotiations, §§3–6](https://aclanthology.org/2024.nllp-1.11/)
+- **Published evidence selectors are stronger comparators than lexical search alone.** SENTLI aggregates sentence-pair NLI predictions for long documents and studies NLI as a retrieval signal. DocInfer builds a document graph, prunes paragraphs and selects evidence for inference. Its Table 5 reports 91.8% ContractNLI accuracy and evidence mAP of 0.956. Our 89.09% is on 103 of the 123 official test contracts. The original Stanford paper also reported a DeBERTa variant at .892 in its Table 3. Comparing decimal values across these cohorts or evidence metrics cannot rank the models. [SENTLI](https://aclanthology.org/2022.findings-emnlp.28/) · [DocInfer, Table 5](https://aclanthology.org/2022.emnlp-main.51.pdf) · [ContractNLI, Tables 3–4](https://aclanthology.org/2021.findings-emnlp.164.pdf)
+- **The earlier access gap for local contract agents has been resolved.** An et al. describe a controller, specialist risk agents and a fusion agent grounded in enterprise policies and templates. They evaluate synthetic manufacturing contracts on a workstation with four RTX 3090s. Their unit of analysis is clause risk. EdgeLegal's narrower NDA inference task can measure evidence support and hosted disclosure on much more modest equipment. [Multi-Agent Orchestration of Local LLMs for Contract Review, §§3–4](https://doi.org/10.1145/3800227.3800266)
+- **Precise snippets and RAG plus DeBERTa also have precedent.** LegalBench-RAG evaluates retrieval of minimal legally relevant text. The indexed IEEE publisher abstract for *Verifiable Legal Contract Question Answering Using Natural Language Inference Grounding and Knowledge Graphs* describes clause retrieval, tool-calling Qwen and DeBERTa verification. Direct full-text access failed, so we use it only to establish architectural overlap. These papers further narrow the proposed contribution to the measured loss at EdgeLegal's window-to-citation step and a matched-budget intervention. [LegalBench-RAG](https://arxiv.org/abs/2408.10343) · [IEEE publisher abstract](https://ieeexplore.ieee.org/abstract/document/11690878)
+- **Other relevant lines of work.** Vaddi compares BM25 and dense retrieval with prompted small models on ContractNLI. Better Call CLAUSE provides perturbations for discrepancy detection, a possible external stress test with a different target. Published work also covers clause relationships for extraction. The older notes on LEGAL-BERT, DeBERTa, CALM, ReAct, Self-RAG, Adaptive-RAG, ACORD, ContraVis, ContractEval, fuzzy triage and the legal NLP survey provide background. A citation in those notes is not evidence that the authors tested our precise workflow. [Small-model study](https://arxiv.org/abs/2603.25944) · [Better Call CLAUSE](https://aclanthology.org/2026.findings-eacl.305.pdf) · [Multi-View Contract Graph](https://aclanthology.org/2026.nora-1.5/) · [Earlier search and notes](search_log.md)
 
-1. **Calibration is checked nowhere.** The March-2026 survey on model routing/cascading
-   states explicit ECE/reliability-diagram checks are largely absent from standard
-   practice in the routing literature generally. LegalWiz uses confidence-weighted
-   escalation but performs zero calibration analysis. The Deterministic Fuzzy Triage
-   paper *mentions* calibration metrics in its methodology but doesn't report actual ECE
-   values. Nobody in this space has actually verified that the confidence score they're
-   routing on means what they assume it means.
-2. **Nobody has done this on the standard ContractNLI benchmark.** LegalWiz uses 50
-   synthetic documents it generates itself. "Can Small Models Reason About Legal
-   Documents?" (Mar 2026) uses ContractNLI but for a completely different question (zero/
-   few-shot generative LLM comparison, no routing at all). The fuzzy-triage paper uses
-   ACORD/CUAD. Nobody has run a confidence-gated triage system on ContractNLI itself.
-3. **The three-way honest comparison doesn't exist yet.** No-triage baseline vs. an
-   off-the-shelf pretrained checkpoint vs. a fine-tuned triage classifier, on the same
-   test split, with McNemar significance testing — that specific experimental design
-   (already in your Project Guide's Section 6.1) doesn't appear anywhere in what was
-   found.
+## What the project has measured
 
-## Suggested contribution statement (grounded, not aspirational)
+Two additional threads from the earlier review remain relevant: CoAL-RAG for choosing legal retrieval strategies and CON-QA for partitioning local and hosted contract processing. They motivate task-specific measurements of lookup utility and transmitted text. [CoAL-RAG](https://arxiv.org/abs/2608.17536) · [CON-QA](https://arxiv.org/abs/2509.19925)
 
-*"We evaluate whether a fine-tuned legal NLI classifier's confidence can be trusted to
-gate escalation to a local LLM for contradiction detection on the ContractNLI benchmark.
-Unlike prior confidence-gated legal contradiction detection (LegalWiz, 2025), which
-applies NLI-confidence-weighted escalation to synthetically generated documents without
-verifying calibration, we explicitly measure whether the routing classifier's confidence
-is calibrated (ECE, reliability diagram) before treating it as trustworthy for routing,
-and we compare a no-triage baseline, an off-the-shelf pretrained checkpoint, and our
-fine-tuned classifier on the same standard test split."*
+| Question | Verified result | What follows |
+|---|---|---|
+| Does giving the verdict model more contract context help? | On the same 1,037 development pairs, the five-clause logistic baseline scored 631 and document-level DeBERTa scored 893. The paired gain was 25.27 percentage points, 95% contract-bootstrap interval +21.70 to +28.93. | This establishes the difference between two systems. Input coverage, training objective and aggregator all changed. The contribution of evidence supervision alone remains unisolated. [Development comparison](../results/document-nli/comparison.json) |
+| Does finding the right evidence guarantee a contradiction verdict? | The frozen model scored 1,560/1,751, including 138/189 contradictions. In 39/51 missed contradictions, the top window contained every annotated span. | Visibility and verdict correctness can diverge. The model pools all windows, and the individual sufficiency judgements are exploratory. Twenty previously inspected test contracts were excluded from the primary cohort and earlier retrieval inspection touched the full official split. [Error analysis](../results/held-out/contradiction_error_analysis.json) · [Cohort protocol](../docs/EdgeLegal_Project_Guide.md#64-proposed-held-out-protocol-2026-11-10) |
+| Does adaptive lookup justify hosted calls? | In the matched 14-case development pilot, the document model scored 12, ordinary top-five RAG 9, fixed lookup 7 and agentic lookup 6. The agent made no follow-up requests. A separate deterministic trigger flagged 205/1,037 cases and caught 2/20 cases with both an incorrect verdict and incomplete evidence. | This implementation has no demonstrated accuracy benefit on these cases. The pilot is small and deliberately includes difficult cases. Matched provider outcomes for the full routing question remain pending. [Pilot](../results/reference-rag-dev/hard_live.json) · [Trigger audit](../results/document-nli/lookup_trigger_audit.json) |
+| Does retrieval help under a tight text budget? | With 2,000 excerpt bytes, reranked hybrid exposed contradiction evidence in 43/95 cases and BM25 in 32/95. At 6,000 bytes both reached 70/95. | The observed benefit depends on the reading or disclosure budget. Evidence visibility is a separate outcome from the final verdict. [Budget audit](../results/reference-rag-dev/context_budget.json) |
 
-That is narrow, honest, fully supported by what was actually found, and matches the "one
-modest Scopus paper, not groundbreaking research" goal exactly — it's a real, defensible
-gap, not a manufactured one.
+## New feasibility result: evidence lost between a window and a citation
 
-## Future work — multi-layer contradiction detection (journal-paper scope, not this conference paper)
+We replayed the local document route's citation selector on all **1,037 development rows**. It splits the saved top window into candidate clauses and chooses one by BM25 against the hypothesis. We used the real parser and ranker, original character offsets, source-order tie breaks, the frozen verdict and no model calls. ContractNLI provides flat text, so each NDA was treated as one logical page. This measures clause selection before PDF page matching. A complete annotated span must fit inside the selected boundaries after trimming edge whitespace. One whitespace-only annotation occurrence was omitted and no evidence-bearing case lost all its annotations.
 
-Session discussion 2026-09-26 identified a genuine extension beyond the single-document,
-hypothesis-vs-clause task above. Confirmed via search that three separate pieces of prior
-art each solve one layer of a bigger problem, but nobody combines them:
+| Among correctly classified cases requiring evidence | Cases | Top window contains ≥1 span | Selected clause contains ≥1 span | Best available single clause contains ≥1 span | Selected clause contains all spans |
+|---|---:|---:|---:|---:|---:|
+| Entailment | 473 | 449 | 358 | 449 | 267 |
+| Contradiction | 71 | 62 | 48 | 62 | 42 |
+| **Total** | **544** | **511** | **406** | **511** | **309** |
 
-- **Hypothesis-vs-clause, single document** (what this paper does) — ContractNLI, LegalWiz.
-- **Clause-vs-clause, within a document** — solved by **Better Call CLAUSE** (EACL 2026
-  Findings; arXiv 2511.00340), a benchmark of ~23,955 LLM-generated + human-validated
-  perturbations over CUAD + ContractNLI contracts, covering in-text contradictions
-  (conflicting sections of the same contract) and legal-standard violations. Usable
-  directly as training/eval data for this layer — no new annotation needed.
-- **Clause-vs-clause, across documents** — the closest existing work is **Clash-of-Leges**
-  (bilingual, statutory/constitutional-law conflict detection between Italian legal
-  articles, 632 conflicting pairs), but it's for statutes/court rulings, not contracts.
-  No cross-document contradiction dataset exists for contracts. Cheapest path to build
-  one: ContractNLI already applies the same 17 fixed hypotheses across 607 independent
-  NDAs — pairing any two contracts where the same hypothesis got opposite labels
-  (Entailment vs. Contradiction) yields free cross-document contradiction pairs with zero
-  new annotation. A smaller hand-labeled gold eval set (e.g. real MSA+amendment families
-  pulled from SEC EDGAR filings) would strengthen this further.
+The selector lost the last complete span in **105 cases across 42 contracts**. In each of the 105, at least one alternative candidate in the same window still contained a complete span. The median length fell from 2,700 to 1,110 characters, so unbounded passages have a built-in coverage advantage. For the stricter all-spans outcome, the window reached 394/544, the best single candidate 381/544 and the actual choice 309/544. The best-candidate counts use annotations retrospectively and are ceilings for this candidate pool, not deployable accuracies. Across **all 614** gold evidence-bearing cases, **406** had both the correct verdict and a selected clause with at least one complete annotated span. Correctness and gold overlap remain separate from semantic sufficiency. The remaining 423 gold Not Mentioned cases have no positive span, and 74 received a false mention.
 
-**The gap, confirmed not yet done anywhere:** unifying all three layers into one system —
-run through the same confidence-gated triage/calibration approach as the conference paper,
-with an agent (LangGraph, already planned) orchestrating which check(s) to run per query
-and merging results into one report. Each individual layer has prior art; the combination
-for contracts does not.
+**Illustration.** In development contract 54, hypothesis nda-17 asks whether copying is permitted. The correctly predicted contradiction and its window include the clause prohibiting reproduction without written consent. The selector picks text about disclosing results to third parties without consent. It matches the language of permission while pointing the reviewer to a different obligation. A human can check this in the original text using the saved offsets. [Replay and per-case results](../results/document-nli/citation_selection_dev.json) · [Reproduction code](../backend/app/audit_citation_selection.py) · [Application selector](../backend/app/triage_model/document_infer.py)
 
-This is scoped as the **journal paper**, which per the publication-target section above
-needs substantially new material beyond the conference version — this qualifies. Do not
-start this before Configs A/B/C and calibration (the conference paper) are done; the
-architecture reuses the same triage classifier, just with different input pairs per layer.
+## What to do with a student budget
 
-See `notes/09-multilayer-contradiction-future-work.md` for full detail.
+The paired loss of any-span coverage in the development replay was 19.3 percentage points (95% contract-bootstrap interval 15.2–23.5). Ignoring annotated spans shorter than five whitespace-delimited words gave the same 511 and 406 counts. Improving the 406 is a realistic objective to test. The 511 remains an annotation-informed ceiling at the current candidate boundaries.
 
-## Full reference list (see `notes/` for detail on each)
+Planning estimates assume an existing checkout and checkpoint. A working GPT subscription is adequate for coding assistance. The main study below needs no paid model inference, cloud GPU reservation or new training. Calendar estimates are for a small team and depend primarily on reviewer availability.
+
+| Priority and estimate | Experiment and control | Decision or deliverable |
+|---|---|---|
+| **1. Citation selection, 2–4 student workdays** | Keep the checkpoint, verdicts, windows and parser fixed. Compare the current lexical choice, a first-clause control, and one local alternative that can pair a candidate with a nearby exception or definition. For the controlled comparison, predefine how each method fits within identical character budgets, for example 600 and 1,200, and log actual lengths. Also report the actual unbounded app selector. Gold spans are used only for scoring. Group splits and confidence intervals by contract. | Primary outcome: correct verdict plus ≥1 complete gold span among all gold Entailment/Contradiction cases. Also report all-span coverage, character precision/recall, contradiction results and newly lost citations. A longer quote alone is insufficient evidence of a better selector. Predefine the comparison before scoring alternatives. For independent confirmation, reserve untouched contracts from a new public sample or clearly label any reuse of the previously inspected official test split as retrospective. If the selector fails, publish the measured trade-off and ceilings. |
+| **2. Blinded support and PDF checks, 1–2 days if a second reader is available** | Draw a reproducible 60-case development sample across verdict classes, single/multiple gold spans, and wins/losses. Two readers independently judge whether quote(s) support the presented verdict, hide system identity and gold label, retain ambiguous cases, and show agreement before adjudication. Check displayed page, text and highlight separately on public readable PDFs with known location. | Student readers can evaluate textual support with a written rubric. Label this as student review. A faculty or legal reviewer can adjudicate difficult cases if available. Benchmark offsets alone do not establish page accuracy, and an independent reader is needed for any agreement statistic. |
+| **3. Exposure and runtime, 0.5–1 day** | Instrument outbound requests on public documents. For the local path verify review after model download with external networking blocked. For fixed/agentic pilots count all transmitted contract excerpt bytes including repeated sends, plus call count, token counts, accuracy and unresolved results. Use the same hardware and record warm/cold latency. | Supports a bounded deployment claim such as zero outbound inference requests on the tested path, or a measured number of excerpt bytes. Keep hosted trials optional. This does not measure reidentification, security against attack or legal compliance. |
+| **4. External comparison, conditional** | Prefer a released evidence selector or author predictions with verified document/hypothesis IDs. Score exactly the same cohort with the same treatment of missing answers. Keep official full-split reporting separate. Free GPU access, if available, can support a frozen inference run later. | Useful for a comparative performance claim. If alignment or compute is unavailable, report published results separately and center the paper on the within-system comparison. No additional three-epoch training is needed for priorities 1–3. |
+
+**Where to stop.** A head-to-head win or state-of-the-art claim needs aligned inputs, protocols and metrics. A guarantee of safer legal decisions needs qualified legal reviewers and evidence from intended users. An effect of training supervision needs a controlled GPU ablation. Generalization to other jurisdictions, contract families, OCR scans or unseen question types needs suitable independent data. A real amendment-conflict benchmark needs linked agreements, dates, applicable parties, scope, precedence and reviewed labels. Opposite answers in unrelated NDAs merely establish that the parties agreed to different terms. Locality and excerpt size establish measurable aspects of disclosure, not formal privacy guarantees. None of these larger claims is necessary for the proposed evidence-selection paper.
+
+**Cost of the deferred routing question.** The frozen hosted run prepared 1,698 unique prompts and has 132 valid cached responses. Its 1,566 outstanding prompts still require provider access, token capacity and elapsed quota windows. A chat subscription, by itself, supplies none of those saved verdicts. Prefer the completed document-only evaluation for the accuracy claim. Cite any eventual routing result separately, comparing identical cases and counting unresolved calls as errors. [Frozen routing protocol and progress](../docs/EdgeLegal_Progress.md#project-completion-priorities)
+
+**Paper outline.** Use a title such as *From Verdict to Citation: Evidence Loss in Local NDA Review*. Lead with the paired window-to-clause result. Describe the fixed classifier and cohort next. Compare citation policies with the same reader budget, then present blinded support readings, PDF checks and the limits on generalization. The small agent pilot belongs in the discussion as a tested alternative. A cost or privacy result belongs in the abstract only after measuring the corresponding endpoint.
+
+**Publication judgment.** The existing measurements support a focused applied evaluation or student/workshop submission after the team validates the selected citations and documents reproducibility. Venue acceptance is uncertain. The strongest immediate use of team time is a matched-length citation comparison and independent support review. Further threshold sweeps or a larger hosted agent trial do not resolve the observed citation problem.
+
+
+## Earlier reading index (see `notes/` for the historical search)
 
 | # | Paper | Year | Relevance |
 |---|---|---|---|
@@ -121,31 +89,18 @@ See `notes/09-multilayer-contradiction-future-work.md` for full detail.
 | 4 | FrugalGPT (Chen et al.) | 2023 | LLM cascade prior art |
 | 5 | CALM (Schuster et al.) | 2022 | Confidence-based early exit prior art |
 | 6 | Adaptive-RAG (Jeong et al.) | 2024 | Small-classifier-routes-pipeline prior art |
-| 7 | Dynamic Model Routing and Cascading: A Survey | 2026 | Confirms calibration gap field-wide |
+| 7 | Dynamic Model Routing and Cascading: A Survey | 2026 | Background on routing and calibration |
 | 8 | On Calibration of Modern Neural Networks (Guo et al.) | 2017 | ECE/temperature-scaling method citation |
-| 9 | **LegalWiz** | 2025 | **Closest competitor — cite and differentiate explicitly** |
+| 9 | **LegalWiz** | 2025 | Closest local paper on the confidence gate |
 | 10 | Can Small Models Reason About Legal Documents? | 2026 | Supports small-model-on-ContractNLI premise |
 | 11 | Deterministic Fuzzy Triage for Legal Compliance | 2026 | Adjacent "triage" framing, no LLM, no ContractNLI |
 | 12 | ContraVis | 2026 | HCI/visualization, complementary not competing |
-| 13 | Multi-Agent Orchestration of Local LLMs for Contract Review (An et al.) | 2025 | **Even the abstract is publisher-elided — priority follow-up, closest title match found** |
+| 13 | Multi-Agent Orchestration of Local LLMs for Contract Review (An et al.) | 2025 | Publisher methods verified in November, see above |
 | 14 | ContractEval | 2025 | Adjacent LLM legal-risk benchmark |
 | 15 | Better Call CLAUSE | 2025/2026 | Motivates why LLM-alone isn't fully trustworthy; also the within-document contradiction dataset for future multi-layer work (see Future Work section) |
 | 16 | ACORD | 2025 | Dataset used by #11, contract drafting task |
 | 17 | Summary-Augmented Chunking / LegalBench-RAG | 2025 | Legal RAG retrieval-quality background |
 | 18 | ReAct (Yao et al.) | 2023 | Tool-use agent framing (for future cross-reference feature) |
 | 19 | Self-RAG (Asai et al.) | 2024 | "Model decides it needs more context" framing |
-| 20 | NLP for the Legal Domain: A Survey (Ariai & Demartini) | 2024 | Abstract retrieved, full text paywalled — good related-work opener |
+| 20 | NLP for the Legal Domain: A Survey (Ariai & Demartini) | 2024 | Broad survey with an author preprint (arXiv:2410.21306) |
 | 21 | Clash-of-Leges | 2025/2026 | Cross-document conflict detection precedent (statutory/constitutional law, not contracts) — closest analog for future cross-document layer |
-
-## Immediate action items
-
-1. **Read the LegalWiz paper in full** (`notes/03`) — it's your closest competitor and
-   needs to be cited and differentiated explicitly, not discovered by a reviewer.
-2. **Try to get full access to "Multi-Agent Orchestration of Local LLMs for Contract
-   Review under Resource Constraints"** (`notes/06`) via institutional/library access —
-   it's the closest title match to EdgeLegal's exact premise and I could not read it.
-3. This is a genuinely active research area — five of the papers above are from the last
-   12 months. That cuts both ways: it confirms the topic is publishable right now, but
-   also means the open window could close if something even closer to your exact
-   combination appears before you submit. Worth moving on the triage classifier soon
-   rather than treating the timeline loosely.

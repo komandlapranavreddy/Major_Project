@@ -1,0 +1,88 @@
+{
+  "next_epoch": 2,
+  "cases_consumed": 0,
+  "training": null,
+  "completed_epochs": [
+    {
+      "epoch": 1,
+      "baseline": {
+        "correct": 893,
+        "cases": 1037,
+        "accuracy": 0.8611378977820636,
+        "macro_f1": 0.8112963050772471,
+        "recall": {
+          "Contradiction": {
+            "correct": 71,
+            "total": 95,
+            "rate": 0.7473684210526316
+          },
+          "Entailment": {
+            "correct": 473,
+            "total": 519,
+            "rate": 0.9113680154142582
+          },
+          "NotMentioned": {
+            "correct": 349,
+            "total": 423,
+            "rate": 0.8250591016548463
+          }
+        }
+      },
+      "candidate": {
+        "correct": 889,
+        "cases": 1037,
+        "accuracy": 0.8572806171648988,
+        "macro_f1": 0.8010529063273725,
+        "recall": {
+          "Contradiction": {
+            "correct": 73,
+            "total": 95,
+            "rate": 0.7684210526315789
+          },
+          "Entailment": {
+            "correct": 470,
+            "total": 519,
+            "rate": 0.905587668593449
+          },
+          "NotMentioned": {
+            "correct": 346,
+            "total": 423,
+            "rate": 0.817966903073286
+          }
+        }
+      },
+      "fixed": 36,
+      "harmed": 40,
+      "net_correct": -4,
+      "dev_checks": {
+        "accuracy_improved": false,
+        "macro_f1_improved": false,
+        "contradiction_recall_not_lower": true
+      },
+      "eligible_for_manual_review": false,
+      "training": {
+        "cases": 7191,
+        "mean_loss": 0.6929178325133767,
+        "optimizer_updates": 899,
+        "overflow_skipped_updates": 0,
+        "elapsed_seconds": 14239.758607397,
+        "max_windows": 38,
+        "peak_allocated_gib": 10.044467449188232,
+        "peak_reserved_gib": 10.546875,
+        "total_gib": 14.56219482421875
+      },
+      "development": {
+        "cases": 1037,
+        "mean_loss": null,
+        "optimizer_updates": 0,
+        "overflow_skipped_updates": 0,
+        "max_windows": 36,
+        "elapsed_seconds": 525.9059073810004,
+        "peak_allocated_gib": 5.547758102416992,
+        "peak_reserved_gib": 10.396484375,
+        "total_gib": 14.56219482421875
+      },
+      "checkpoint_sha256": "2c1ae49ff51d859674c9d6da89477012cfa8cc52ec0f6f0896f0576bbdd87a6c"
+    }
+  ]
+}

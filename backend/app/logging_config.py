@@ -63,9 +63,30 @@ import logging
 import logging.handlers
 import os
 import sys
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 _CONFIGURED_ATTR = "_edgelegal_logging_configured"
+
+# Both import names must refer to the same per-request flag.
+_PRIVATE_CHECK = logging.getLogger().__dict__.setdefault(
+    "_edgelegal_private_check", ContextVar("edgelegal_private_check", default=False),
+)
+
+
+@contextmanager
+def omit_private_check_logs():
+    token = _PRIVATE_CHECK.set(True)
+    try:
+        yield
+    finally:
+        _PRIVATE_CHECK.reset(token)
+
+
+def _log_allowed(_record: logging.LogRecord) -> bool:
+    return not _PRIVATE_CHECK.get()
+
 
 # EdgeLegal_CodeBase/logs/edgelegal.log — this file lives at
 # EdgeLegal_CodeBase/backend/app/logging_config.py, so parent x3.
@@ -129,6 +150,7 @@ def configure_logging(console_level: "str | int | None" = None) -> None:
     console = logging.StreamHandler(sys.stdout)
     console.setLevel(console_level)
     console.setFormatter(formatter)
+    console.addFilter(_log_allowed)
     root.addHandler(console)
 
     try:
@@ -138,6 +160,7 @@ def configure_logging(console_level: "str | int | None" = None) -> None:
         )
         file_handler.setLevel(logging.DEBUG)
         file_handler.setFormatter(formatter)
+        file_handler.addFilter(_log_allowed)
         root.addHandler(file_handler)
         file_ok = True
     except OSError as exc:

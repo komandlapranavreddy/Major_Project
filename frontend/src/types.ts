@@ -9,6 +9,7 @@ export interface ReportResult {
   label: 'Entailment' | 'Contradiction' | 'NotMentioned';
   reasoning: string;
   cited_clauses: ReportCitation[];
+  model?: string | null;
   /** Which engine produced this label. Undefined for pipelines that don't route through the triage agent. */
   source?: 'classifier' | 'llm';
   /** Triage classifier's confidence in [0, 1], present when source === 'classifier'. */

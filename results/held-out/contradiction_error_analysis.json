@@ -1,0 +1,667 @@
+{
+  "sources": {
+    "results/held-out/document_only.json": "bdebe31d7f2229579cc30769b80a8ba88f879dcafee54f9014737ec9b2da87cf",
+    "backend/data/contractnli/test.json": "d1b4c170db11ce33d4da990050bfe79cbb07d6a66bc899679ac5082dbc4de5a0"
+  },
+  "cohort": {
+    "prediction_pairs": 1751,
+    "contracts": 103,
+    "unit": "One saved (doc_id, hyp_id) pair with a gold Contradiction. Test documents lacking predictions are outside the cohort."
+  },
+  "coverage_definition": "Count distinct annotated spans fully enclosed by the saved top window using half-open character offsets in the original text. Zero includes partial overlaps. Some means a nonempty proper subset. All means every annotated span. All 189 pairs have at least one annotated span.",
+  "aggregate": {
+    "n": 189,
+    "correct": 138,
+    "recall": 0.7301587301587301,
+    "wrong_entailment": 25,
+    "wrong_not_mentioned": 26,
+    "correct_coverage": {
+      "zero": 8,
+      "some": 19,
+      "all": 111
+    },
+    "missed_coverage": {
+      "zero": 8,
+      "some": 4,
+      "all": 39
+    }
+  },
+  "by_hypothesis": {
+    "nda-1": {
+      "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "n": 27,
+      "correct": 18,
+      "recall": 0.6666666666666666,
+      "wrong_entailment": 5,
+      "wrong_not_mentioned": 4,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 18
+      },
+      "missed_coverage": {
+        "zero": 1,
+        "some": 0,
+        "all": 8
+      }
+    },
+    "nda-2": {
+      "hypothesis": "Confidential Information shall only include technical information.",
+      "n": 74,
+      "correct": 61,
+      "recall": 0.8243243243243243,
+      "wrong_entailment": 2,
+      "wrong_not_mentioned": 11,
+      "correct_coverage": {
+        "zero": 7,
+        "some": 11,
+        "all": 43
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 1,
+        "all": 12
+      }
+    },
+    "nda-3": {
+      "hypothesis": "Confidential Information may include verbally conveyed information.",
+      "n": 2,
+      "correct": 0,
+      "recall": 0.0,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 2,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 1,
+        "some": 0,
+        "all": 1
+      }
+    },
+    "nda-4": {
+      "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "n": 7,
+      "correct": 1,
+      "recall": 0.14285714285714285,
+      "wrong_entailment": 6,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 1,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 4,
+        "some": 1,
+        "all": 1
+      }
+    },
+    "nda-5": {
+      "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+      "n": 1,
+      "correct": 0,
+      "recall": 0.0,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 1,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 1
+      }
+    },
+    "nda-7": {
+      "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "n": 22,
+      "correct": 12,
+      "recall": 0.5454545454545454,
+      "wrong_entailment": 5,
+      "wrong_not_mentioned": 5,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 3,
+        "all": 9
+      },
+      "missed_coverage": {
+        "zero": 1,
+        "some": 1,
+        "all": 8
+      }
+    },
+    "nda-8": {
+      "hypothesis": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-10": {
+      "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-11": {
+      "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-12": {
+      "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-13": {
+      "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-15": {
+      "hypothesis": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-16": {
+      "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+      "n": 1,
+      "correct": 0,
+      "recall": 0.0,
+      "wrong_entailment": 1,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 1
+      }
+    },
+    "nda-17": {
+      "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+      "n": 22,
+      "correct": 18,
+      "recall": 0.8181818181818182,
+      "wrong_entailment": 4,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 1,
+        "all": 17
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 4
+      }
+    },
+    "nda-18": {
+      "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "n": 0,
+      "correct": 0,
+      "recall": null,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 0,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      }
+    },
+    "nda-19": {
+      "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+      "n": 4,
+      "correct": 0,
+      "recall": 0.0,
+      "wrong_entailment": 2,
+      "wrong_not_mentioned": 2,
+      "correct_coverage": {
+        "zero": 0,
+        "some": 0,
+        "all": 0
+      },
+      "missed_coverage": {
+        "zero": 0,
+        "some": 1,
+        "all": 3
+      }
+    },
+    "nda-20": {
+      "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "n": 29,
+      "correct": 28,
+      "recall": 0.9655172413793104,
+      "wrong_entailment": 0,
+      "wrong_not_mentioned": 1,
+      "correct_coverage": {
+        "zero": 1,
+        "some": 3,
+        "all": 24
+      },
+      "missed_coverage": {
+        "zero": 1,
+        "some": 0,
+        "all": 0
+      }
+    }
+  },
+  "review_method": {
+    "sample": "Select without replacement from gold contradictions. For misses take some, zero and all in that order, four each. For correct cases take all, some, zero, all. At each step choose the least-used hypothesis among eligible candidates within the outcome, prefer a contract not used anywhere in the sample, then the smallest SHA-256 hex digest of the UTF-8 string EdgeLegal-v1/{doc_id}/{hyp_id} (decimal document ID). Start each outcome with empty hypothesis counts. Select before reading passages.",
+    "rubric": "Single AI reviewer, aware of gold and saved verdict. Sufficient means the top passage supports the benchmark contradiction on its own. Insufficient means a material rule or definition is missing. Ambiguous means a plausible competing interpretation or label concern remains. Compare the full window with the hypothesis, then inspect the annotated passages and surrounding contract where needed. Preserve every gold label. Controls are coverage-stratified descriptive comparisons, not matched counterfactuals.",
+    "purpose": "Deliberately seeks different evidence conditions and hypotheses. The distribution of ratings is descriptive of the selected cases only."
+  },
+  "reviewed_cases": [
+    {
+      "doc": 523,
+      "hyp": "nda-19",
+      "verdict": "Entailment",
+      "window": [
+        4370,
+        7114
+      ],
+      "span_ids": [
+        38,
+        44
+      ],
+      "contained": [
+        38
+      ],
+      "coverage": "some",
+      "top_window_for_gold": "ambiguous",
+      "reason": "The window gives the use section a two-year term from execution. The clipped non-disclosure provision uses the same clock. Neither states when the agreement itself ends, so section duration alone does not settle survival after termination.",
+      "missing_definition_or_exception": "The missing end of span 44 confirms a parallel deadline. Its addition does not resolve survival."
+    },
+    {
+      "doc": 47,
+      "hyp": "nda-2",
+      "verdict": "NotMentioned",
+      "window": [
+        0,
+        2497
+      ],
+      "span_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        20
+      ],
+      "contained": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "coverage": "some",
+      "top_window_for_gold": "sufficient",
+      "reason": "The definition expressly covers the fact that a business is for sale. This single nontechnical example defeats the word 'only' in the hypothesis.",
+      "missing_definition_or_exception": "The omitted span adds customers and employees as further examples. The visible definition already suffices."
+    },
+    {
+      "doc": 62,
+      "hyp": "nda-7",
+      "verdict": "Entailment",
+      "window": [
+        5866,
+        8499
+      ],
+      "span_ids": [
+        38,
+        39,
+        40,
+        42,
+        56
+      ],
+      "contained": [
+        56
+      ],
+      "coverage": "some",
+      "top_window_for_gold": "insufficient",
+      "reason": "The window limits disclosure of CEII to Representatives and requires consent for third parties. It leaves open who qualifies as a Representative and addresses a special class of information.",
+      "missing_definition_or_exception": "The earlier general rule defines Representatives as directors, officers and employees and requires prior consent for other recipients (spans 38–40, 42)."
+    },
+    {
+      "doc": 451,
+      "hyp": "nda-4",
+      "verdict": "Entailment",
+      "window": [
+        2140,
+        4880
+      ],
+      "span_ids": [
+        35,
+        38,
+        39,
+        40,
+        62
+      ],
+      "contained": [
+        35,
+        38,
+        39,
+        40
+      ],
+      "coverage": "some",
+      "top_window_for_gold": "sufficient",
+      "reason": "The window pairs the evaluation-only rule with an overriding permission to use residual knowledge for any purpose. It also defines residuals. The limits on disclosure and licensing do not reinstate the general restriction on use.",
+      "missing_definition_or_exception": "The decisive exception and definition are both visible (spans 38–40). The omitted certification in span 62 restates a purpose restriction."
+    },
+    {
+      "doc": 413,
+      "hyp": "nda-3",
+      "verdict": "NotMentioned",
+      "window": [
+        4489,
+        5781
+      ],
+      "span_ids": [
+        8
+      ],
+      "contained": [],
+      "coverage": "zero",
+      "top_window_for_gold": "insufficient",
+      "reason": "The window mentions written or verbal agreements in an integration clause. That language concerns agreements between the parties, not the form that disclosed information may take.",
+      "missing_definition_or_exception": "The earlier scope provision requires all confidential information received to be in tangible form (span 8)."
+    },
+    {
+      "doc": 537,
+      "hyp": "nda-1",
+      "verdict": "NotMentioned",
+      "window": [
+        2092,
+        4927
+      ],
+      "span_ids": [
+        13
+      ],
+      "contained": [],
+      "coverage": "zero",
+      "top_window_for_gold": "insufficient",
+      "reason": "The window starts midway through a list of derivative materials. Without the opening words, the list alone leaves the role of express identification unclear.",
+      "missing_definition_or_exception": "The clipped start of span 13 extends the definition to all furnished company information in the specified categories, without requiring express identification."
+    },
+    {
+      "doc": 451,
+      "hyp": "nda-20",
+      "verdict": "NotMentioned",
+      "window": [
+        2151,
+        4902
+      ],
+      "span_ids": [
+        47
+      ],
+      "contained": [],
+      "coverage": "zero",
+      "top_window_for_gold": "ambiguous",
+      "reason": "The window allows continued use of information retained in memory and starts a duty to return tangible material. Whether retaining remembered information counts as possession changes the reading of the hypothesis.",
+      "missing_definition_or_exception": "Completing span 47 confirms the tangible-material duty. Section 6's surviving residuals permission is already visible. The scope distinction remains."
+    },
+    {
+      "doc": 565,
+      "hyp": "nda-4",
+      "verdict": "Entailment",
+      "window": [
+        1973,
+        4747
+      ],
+      "span_ids": [
+        70
+      ],
+      "contained": [],
+      "coverage": "zero",
+      "top_window_for_gold": "insufficient",
+      "reason": "The visible rule confines evaluation material to evaluating the transaction. Its nearby exclusions describe material outside that category and do not supply the relevant exception.",
+      "missing_definition_or_exception": "Later span 70 permits use of information retained in representatives' minds, subject to intellectual-property limits. This qualifies the restriction on use."
+    },
+    {
+      "doc": 446,
+      "hyp": "nda-5",
+      "verdict": "NotMentioned",
+      "window": [
+        0,
+        1605
+      ],
+      "span_ids": [
+        3
+      ],
+      "contained": [
+        3
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "sufficient",
+      "reason": "The prohibition covers disclosure to any person and requires separate written permission. Employees have no standing permission in this passage. On that reading it supports the benchmark label.",
+      "missing_definition_or_exception": "The consent condition is visible. No separate employee exception is needed to understand the restriction."
+    },
+    {
+      "doc": 452,
+      "hyp": "nda-16",
+      "verdict": "Entailment",
+      "window": [
+        2283,
+        5214
+      ],
+      "span_ids": [
+        15,
+        16
+      ],
+      "contained": [
+        15,
+        16
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "ambiguous",
+      "reason": "Both annotated spans are visible. One expressly requires returning all furnished tangible confidential information at termination. The legal exception qualifies destruction of derivative writings. Entailment is a plausible reading of the hypothesis about returning or destroying some information.",
+      "missing_definition_or_exception": "The exception is visible. Flag the gold label for independent review and retain it for scoring."
+    },
+    {
+      "doc": 181,
+      "hyp": "nda-17",
+      "verdict": "Entailment",
+      "window": [
+        1102,
+        3501
+      ],
+      "span_ids": [
+        18,
+        19
+      ],
+      "contained": [
+        18,
+        19
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "ambiguous",
+      "reason": "The annotated no-copy clause expressly invokes two exceptions. Visible clause 2.1.2 allows copying to the extent necessary for the purpose, which makes the prediction of permission in some circumstances plausible.",
+      "missing_definition_or_exception": "The referenced exception in span 20 is visible but is outside the annotated set. Flag for independent review without changing the gold label."
+    },
+    {
+      "doc": 53,
+      "hyp": "nda-2",
+      "verdict": "NotMentioned",
+      "window": [
+        0,
+        2538
+      ],
+      "span_ids": [
+        15
+      ],
+      "contained": [
+        15
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "sufficient",
+      "reason": "The visible definition covers contractual documents and the fact of business discussions. Either example defeats a restriction to technical information.",
+      "missing_definition_or_exception": "The complete operative definition is visible (span 15)."
+    },
+    {
+      "doc": 74,
+      "hyp": "nda-17",
+      "verdict": "Contradiction",
+      "window": [
+        0,
+        2502
+      ],
+      "span_ids": [
+        11
+      ],
+      "contained": [
+        11
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "sufficient",
+      "reason": "The visible clause prohibits reprinting or duplicating without separate written consent. Read as a question about standing permission, this supports the benchmark contradiction.",
+      "missing_definition_or_exception": "The prior-consent condition is visible in the same sentence."
+    },
+    {
+      "doc": 558,
+      "hyp": "nda-2",
+      "verdict": "Contradiction",
+      "window": [
+        2176,
+        4951
+      ],
+      "span_ids": [
+        4,
+        7,
+        18
+      ],
+      "contained": [
+        18
+      ],
+      "coverage": "some",
+      "top_window_for_gold": "sufficient",
+      "reason": "The window expressly contemplates human-resources data within Evaluation Material. This is enough to rebut the technical-only restriction.",
+      "missing_definition_or_exception": "The earlier general definition supplies additional business and financial examples. The visible nontechnical example suffices."
+    },
+    {
+      "doc": 497,
+      "hyp": "nda-20",
+      "verdict": "Contradiction",
+      "window": [
+        4273,
+        7000
+      ],
+      "span_ids": [
+        26
+      ],
+      "contained": [],
+      "coverage": "zero",
+      "top_window_for_gold": "sufficient",
+      "reason": "The window starts inside the annotated sentence but preserves the operative requirement to return all proprietary information, including all copies, upon request.",
+      "missing_definition_or_exception": "The omitted sentence opening identifies materials the discloser furnished. The return requirement remains legible."
+    },
+    {
+      "doc": 57,
+      "hyp": "nda-1",
+      "verdict": "Contradiction",
+      "window": [
+        0,
+        2544
+      ],
+      "span_ids": [
+        6
+      ],
+      "contained": [
+        6
+      ],
+      "coverage": "all",
+      "top_window_for_gold": "sufficient",
+      "reason": "The definition explicitly protects information of a confidential nature irrespective of marking. That directly rebuts a universal express-identification requirement.",
+      "missing_definition_or_exception": "The marking condition is visible in full (span 6)."
+    }
+  ]
+}

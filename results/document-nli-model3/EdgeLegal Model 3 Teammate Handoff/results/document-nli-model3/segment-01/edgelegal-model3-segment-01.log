@@ -1,0 +1,116 @@
+[{"stream_name":"stderr","time":6.654134375,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.654172327,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.654178648,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.654183002,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.210279014,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.210306522,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.21031152,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.210315197,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.296459286,"data":"GPU: Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":8.296487693,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":8.297314107,"data":"Saving Model 3 outputs to: /kaggle/working/model3-seed2026-stride192\n"}
+,{"stream_name":"stdout","time":31.671544438,"data":"Still running (0.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":36.18117938,"data":"Downloading pinned ContractNLI data.\n"}
+,{"stream_name":"stdout","time":39.063180287,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":53.029996879,"data":"\n"}
+,{"stream_name":"stdout","time":53.485558946,"data":"Loading weights:   0%|          | 0/394 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":53.597697419,"data":"Loading weights:   1%|▏         | 5/394 [00:00\u003c00:36, 10.76it/s]\n"}
+,{"stream_name":"stdout","time":53.626232658,"data":"Loading weights:  90%|█████████ | 355/394 [00:00\u003c00:00, 811.85it/s]\n"}
+,{"stream_name":"stdout","time":53.628665484,"data":"Loading weights: 100%|██████████| 394/394 [00:00\u003c00:00, 647.22it/s]\n"}
+,{"stream_name":"stdout","time":57.099047462,"data":"Epoch 1/3 on Tesla T4 (torch.float16)\n"}
+,{"stream_name":"stdout","time":57.100057801,"data":"Training cases 1–640 of 7191.\n"}
+,{"stream_name":"stdout","time":77.101980931,"data":"Still running (1.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":97.102341743,"data":"Still running (1.4 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":117.10422417,"data":"Still running (1.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":137.10424713,"data":"Still running (2.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":157.106547425,"data":"Still running (2.4 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":177.106857996,"data":"Still running (2.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":197.110108023,"data":"Still running (3.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":217.108285474,"data":"Still running (3.4 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":237.112242966,"data":"Still running (3.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":257.110798881,"data":"Still running (4.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":271.39879904,"data":"Train 100/640 in 214s\n"}
+,{"stream_name":"stdout","time":291.398996353,"data":"Still running (4.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":311.401155881,"data":"Still running (5.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":331.400538775,"data":"Still running (5.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":351.403544811,"data":"Still running (5.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":371.402841164,"data":"Still running (6.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":391.405699572,"data":"Still running (6.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":411.405832362,"data":"Still running (6.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":431.408260265,"data":"Still running (7.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":451.40773795,"data":"Still running (7.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":459.04809961,"data":"Train 200/640 in 402s\n"}
+,{"stream_name":"stdout","time":479.052643214,"data":"Still running (7.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":499.049926485,"data":"Still running (8.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":519.05478722,"data":"Still running (8.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":539.051818815,"data":"Still running (8.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":559.055011443,"data":"Still running (9.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":579.054078015,"data":"Still running (9.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":599.056957961,"data":"Still running (9.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":619.056089508,"data":"Still running (10.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":639.058564534,"data":"Still running (10.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":659.057737731,"data":"Still running (10.8 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":670.069251952,"data":"Train 300/640 in 613s\n"}
+,{"stream_name":"stdout","time":690.068500949,"data":"Still running (11.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":710.072167929,"data":"Still running (11.6 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":730.070951671,"data":"Still running (12.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":750.074227034,"data":"Still running (12.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":770.073290986,"data":"Still running (12.6 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":790.076724227,"data":"Still running (13.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":810.076095066,"data":"Still running (13.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":830.081583633,"data":"Still running (13.6 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":850.077807788,"data":"Still running (14.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":870.080872123,"data":"Still running (14.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":870.909463889,"data":"Train 400/640 in 814s\n"}
+,{"stream_name":"stdout","time":890.910576286,"data":"Still running (14.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":910.913793861,"data":"Still running (15.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":930.912513228,"data":"Still running (15.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":950.918101909,"data":"Still running (15.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":970.914517948,"data":"Still running (16.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":990.920960375,"data":"Still running (16.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1010.916837546,"data":"Still running (16.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1030.920526866,"data":"Still running (17.0 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1050.918912818,"data":"Still running (17.3 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1070.922466056,"data":"Still running (17.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1083.250019931,"data":"Train 500/640 in 1026s\n"}
+,{"stream_name":"stdout","time":1103.253897726,"data":"Still running (18.2 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1123.252043511,"data":"Still running (18.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1143.258521631,"data":"Still running (18.9 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1163.255188494,"data":"Still running (19.2 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1183.25895977,"data":"Still running (19.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1203.256213184,"data":"Still running (19.9 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1223.260768156,"data":"Still running (20.2 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1243.258471502,"data":"Still running (20.5 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1263.262958829,"data":"Still running (20.9 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1283.260968002,"data":"Still running (21.2 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1294.825518928,"data":"Train 600/640 in 1238s\n"}
+,{"stream_name":"stdout","time":1314.823534156,"data":"Still running (21.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1334.828684038,"data":"Still running (22.1 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1354.826330476,"data":"Still running (22.4 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1374.830709544,"data":"Still running (22.7 minutes); waiting for the next progress message...\n"}
+,{"stream_name":"stdout","time":1387.126185074,"data":"Train 640/640 in 1330s\n"}
+,{"stream_name":"stdout","time":1392.615630442,"data":"Saved recoverable checkpoint at 640/7191.\n"}
+,{"stream_name":"stdout","time":1392.723621012,"data":"{\n"}
+,{"stream_name":"stdout","time":1392.724695028,"data":"  \"next_epoch\": 1,\n"}
+,{"stream_name":"stdout","time":1392.725652272,"data":"  \"cases_consumed\": 640,\n"}
+,{"stream_name":"stdout","time":1392.726643974,"data":"  \"training\": {\n"}
+,{"stream_name":"stdout","time":1392.727756595,"data":"    \"cases\": 640,\n"}
+,{"stream_name":"stdout","time":1392.72873536,"data":"    \"mean_loss\": 1.3430924608372152,\n"}
+,{"stream_name":"stdout","time":1392.729696198,"data":"    \"optimizer_updates\": 80,\n"}
+,{"stream_name":"stdout","time":1392.730651992,"data":"    \"overflow_skipped_updates\": 0,\n"}
+,{"stream_name":"stdout","time":1392.731730615,"data":"    \"max_windows\": 37,\n"}
+,{"stream_name":"stdout","time":1392.7325897,"data":"    \"elapsed_seconds\": 1330.025474627,\n"}
+,{"stream_name":"stdout","time":1392.733403614,"data":"    \"peak_allocated_gib\": 9.98323678970337,\n"}
+,{"stream_name":"stdout","time":1392.734212816,"data":"    \"peak_reserved_gib\": 10.546875,\n"}
+,{"stream_name":"stdout","time":1392.735074978,"data":"    \"total_gib\": 14.56219482421875\n"}
+,{"stream_name":"stdout","time":1392.73585967,"data":"  }\n"}
+,{"stream_name":"stdout","time":1392.736602547,"data":"}\n"}
+,{"stream_name":"stderr","time":1400.009030895,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1400.009082405,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1400.142430788,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1400.142463496,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1402.852785592,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1402.9475452,"data":"[NbConvertApp] Writing 46695 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1405.622089502,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1406.152750174,"data":"[NbConvertApp] Writing 328835 bytes to __results__.html\n"}
+]

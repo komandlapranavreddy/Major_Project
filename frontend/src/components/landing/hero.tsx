@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { localDocumentAccessAvailable, localNdaReviewAvailable } from "@/lib/ndaReview";
 import { Spotlight } from "@/components/landing/effects/spotlight";
 import { Meteors } from "@/components/landing/effects/meteors";
 import { GridBackground } from "@/components/landing/effects/grid-background";
@@ -45,19 +46,16 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Button asChild size="lg"><Link to="/dashboard">Open dashboard <ArrowRight className="h-4 w-4" /></Link></Button>
             <Button asChild size="lg">
-              <Link to="/app">
-                Try it now — no signup required
+              {localNdaReviewAvailable() ? <Link to="/review/nda">Upload a document <ArrowRight className="h-4 w-4" /></Link> : localDocumentAccessAvailable() ? <Link to="/app">Upload a document <ArrowRight className="h-4 w-4" /></Link> : <Link to="/review/offer">Open an offer letter <ArrowRight className="h-4 w-4" /></Link>}
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/review/sample-nda">
+                Try a sample review
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <a
-              href="#how-it-works"
-              className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground sm:justify-start"
-            >
-              See how it works
-              <ChevronDown className="h-4 w-4" />
-            </a>
           </div>
         </motion.div>
 

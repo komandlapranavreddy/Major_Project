@@ -1,0 +1,104 @@
+{
+  "development": {
+    "baseline": {
+      "correct": 893,
+      "cases": 1037,
+      "accuracy": 0.8611378977820636,
+      "macro_f1": 0.8112963050772471,
+      "recall": {
+        "Contradiction": {
+          "correct": 71,
+          "total": 95
+        },
+        "Entailment": {
+          "correct": 473,
+          "total": 519
+        },
+        "NotMentioned": {
+          "correct": 349,
+          "total": 423
+        }
+      },
+      "false_mentions": 74
+    },
+    "model3": {
+      "correct": 928,
+      "cases": 1037,
+      "accuracy": 0.8948891031822566,
+      "macro_f1": 0.8427175579774869,
+      "recall": {
+        "Contradiction": {
+          "correct": 73,
+          "total": 95
+        },
+        "Entailment": {
+          "correct": 489,
+          "total": 519
+        },
+        "NotMentioned": {
+          "correct": 366,
+          "total": 423
+        }
+      },
+      "false_mentions": 57
+    },
+    "fixed": 45,
+    "harmed": 10,
+    "accuracy_delta_pp": 3.3751205400192865,
+    "paired_contract_bootstrap_95ci_pp": [
+      2.025072324011572,
+      4.821600771456123
+    ]
+  },
+  "matched_test": {
+    "baseline": {
+      "correct": 1560,
+      "cases": 1751,
+      "accuracy": 0.8909194745859509,
+      "macro_f1": 0.8503259123127288,
+      "recall": {
+        "Contradiction": {
+          "correct": 138,
+          "total": 189
+        },
+        "Entailment": {
+          "correct": 759,
+          "total": 820
+        },
+        "NotMentioned": {
+          "correct": 663,
+          "total": 742
+        }
+      },
+      "false_mentions": 79
+    },
+    "model3": {
+      "correct": 1590,
+      "cases": 1751,
+      "accuracy": 0.9080525414049114,
+      "macro_f1": 0.8691244046959383,
+      "recall": {
+        "Contradiction": {
+          "correct": 145,
+          "total": 189
+        },
+        "Entailment": {
+          "correct": 777,
+          "total": 820
+        },
+        "NotMentioned": {
+          "correct": 668,
+          "total": 742
+        }
+      },
+      "false_mentions": 74
+    },
+    "fixed": 65,
+    "harmed": 35,
+    "accuracy_delta_pp": 1.7133066818960594,
+    "paired_contract_bootstrap_95ci_pp": [
+      0.5711022272986864,
+      2.8555111364934325
+    ]
+  }
+}

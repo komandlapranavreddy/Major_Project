@@ -50,22 +50,5 @@ routing/triage/calibration content — relevant background for discussing why yo
 structure-aware clause parser + adaptive gap filter matter, not a competing method.
 
 ## The broad legal-NLP survey
-**Author/year:** Farid Ariai, Gianluca Demartini (2024). ACM Computing Surveys.
-- https://dl.acm.org/doi/10.1145/3777009
 
-**Idea:** A systematic review of 131 studies on NLP for legal text. Covers document
-summarization, entity recognition, question answering, argument mining, classification,
-and judgment prediction; evaluates specialized legal language models vs. adapting
-general-purpose models. Identifies sixteen open research challenges, with the abstract
-specifically flagging bias in legal AI and the need for more interpretable/explainable
-systems.
-
-**What you need from it:** Good citation for your related-work section's opening
-paragraph — "a comprehensive, up-to-date survey of legal NLP" is exactly what belongs
-there. I could not get the full text (ACM paywalled it — 403 on two attempts), so I only
-have the abstract, which does not explicitly mention calibration or confidence-based
-routing among its named challenges — but the abstract only teases the 16 challenges, it
-doesn't list all of them, so I can't confirm or rule out that calibration/routing is one
-of the sixteen. If your institution has ACM Digital Library access, this is worth reading
-in full specifically to check that list before you claim the calibration gap is
-completely unaddressed in the survey literature.
+Ariai, Mackenzie and Demartini survey legal NLP tasks, datasets, models and challenges. The available author preprint supplies background on long documents and scarce legal data. The empirical citation study should be compared with primary experiments on ContractNLI. [Author preprint](https://arxiv.org/abs/2410.21306) · [ACM publication](https://doi.org/10.1145/3777009)

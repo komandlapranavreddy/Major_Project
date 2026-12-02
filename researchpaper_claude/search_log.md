@@ -1,5 +1,13 @@
 # Search log — 2026-09-25
 
+## 22 November 2026 — local full texts and direct competitors
+
+Inspected all research PDFs under `Research-Papers/`. Two SHA-256-identical pairs reduce 14 files to 12 works. Compared methods, evaluation units and limitations against the current code and saved results. The [current review](literature_review.md) supersedes the scope judgments in the historical log below. The workspace also contains a demo contract, hypothesis playbook and project report.
+
+Targeted follow-up searches covered ContractNLI evidence selection, compact legal citations, attribution and abstention, and on-premise contract agents. Primary checks included DocInfer Table 5, SENTLI, Attribute or Abstain §§4–5, PAKTON Appendix G and its released predictions, LegalBench-RAG, An et al. §§3–4 and the Contract Negotiations paper §§3–6. The ACM paper on local orchestration is now readable, and the indexed IEEE abstract for *Verifiable Legal Contract Question Answering* establishes overlap in retrieval, tool use and DeBERTa verification. Its full evaluation was unavailable. The public [legal NLP survey preprint](https://arxiv.org/abs/2410.21306) is also available. This search establishes specific precedents and makes no field-wide absence claim.
+
+**14 November follow-up.** Checked work on contract QA agents, clause relationships, and privacy-aware contract QA. See the [literature review](literature_review.md) for the closest papers.
+
 ## Method
 WebSearch (general web) + WebFetch (for full-text summarization of specific pages),
 scoped where useful with `allowed_domains` to ieeexplore.ieee.org, link.springer.com,
@@ -60,15 +68,17 @@ contradictions and (b) cross-document clause-vs-clause contradictions.
 3. ContractNLI 17 hypotheses dataset structure contradiction entailment
 
 ### Findings
-- No existing dataset for cross-document contradiction detection between separate
-  contracts. Closest matches: **Better Call CLAUSE** (within-document only, not
-  cross-document) and **Clash-of-Leges** (cross-document, but statutory/constitutional
-  law, not contracts).
-- Full detail and the proposed path forward (using ContractNLI's own hypothesis labels
-  to construct free cross-document pairs) written up in
-  `notes/09-multilayer-contradiction-future-work.md` and summarized in
-  `literature_review.md`'s new "Future work" section.
+- The September search found within-document discrepancy data and statutory conflict pairs. It did not identify suitable public amendment-level gold labels. Opposite labels from unrelated NDAs are term differences. The [November review](literature_review.md) explains the data required for an actual cross-document conflict study.
 - One page could not be checked due to a rate limit: arxiv.org/html/2609.27014v1
   ("ContraVis: Evidence-Grounded Visual Analytics for Contradiction Review in Legal
   Contracts") — worth a manual look, title suggested it might be closer to this idea
   than it turned out other candidates were.
+
+## Targeted related-work check (2026-11-10)
+
+Checked the ContractNLI benchmark, LegalWiz v2 §3.2, and *Attribute or
+Abstain* §6 against the primary papers. The latter already includes
+ContractNLI and evaluates evidence quality for selective prediction.
+LegalWiz escalates predicted contradictions as well as low-confidence
+pairs. Updated the manuscript and literature comparison accordingly.
+The IEEE contract-QA full text could not be verified during this pass.

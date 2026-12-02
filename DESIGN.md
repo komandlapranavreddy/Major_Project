@@ -2,19 +2,19 @@
 name: EdgeLegal
 description: Contract contradiction checking with evidence you can see.
 colors:
-  night-ink: "hsl(260 38% 5%)"
-  night-panel: "hsl(258 32% 8%)"
+  night-ink: "hsl(165 10% 9%)"
+  night-panel: "hsl(165 9% 13%)"
   night-raised: "hsl(258 28% 13%)"
   night-line: "hsl(258 25% 19%)"
   moon-text: "hsl(240 20% 97%)"
   dusk-muted: "hsl(258 15% 66%)"
-  counsel-violet: "hsl(258 90% 69%)"
+  night-primary: "hsl(151 30% 70%)"
   orchid-glow: "hsl(280 85% 68%)"
   signal-cyan: "hsl(189 94% 58%)"
-  paper-bg: "hsl(258 40% 98%)"
-  paper-ink: "hsl(260 25% 10%)"
+  paper-bg: "hsl(45 24% 95%)"
+  paper-ink: "hsl(165 14% 13%)"
   paper-line: "hsl(258 25% 88%)"
-  paper-violet: "hsl(263 70% 58%)"
+  forest-primary: "hsl(160 37% 27%)"
   verdict-entail: "#10b981"
   verdict-contra: "#ef4444"
   evidence-amber: "#fbbf24"
@@ -73,6 +73,9 @@ components:
     rounded: "{rounded.full}"
     padding: "2px 8px"
 ---
+
+> Current design update, 30 November 2026. The active direction uses warm ivory, charcoal, forest green, frosted navigation and restrained shadows. The palette and guidance below retain earlier design history where they conflict. See [Current product handoff](docs/CURRENT_PRODUCT_HANDOFF.md) and frontend/src/index.css for the active implementation. The WebGL hero was proposed but has not been integrated.
+
 
 # Design System: EdgeLegal
 
