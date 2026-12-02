@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-27T16:30:00Z",
+  "title": "Design System: EdgeLegal",
+  "extensions": {
+    "colorMeta": {
+      "night-ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "hsl(260 38% 5%)" },
+      "night-panel": { "role": "neutral", "displayName": "Night Panel", "canonical": "hsl(258 32% 8%)" },
+      "counsel-violet": { "role": "primary", "displayName": "Counsel Violet", "canonical": "hsl(258 90% 69%)" },
+      "orchid-glow": { "role": "secondary", "displayName": "Orchid Glow", "canonical": "hsl(280 85% 68%)" },
+      "signal-cyan": { "role": "tertiary", "displayName": "Signal Cyan", "canonical": "hsl(189 94% 58%)" }
+    },
+    "shadows": [
+      { "name": "brand-glow", "value": "0 10px 15px -3px hsl(var(--primary) / 0.25)", "purpose": "Under primary buttons; rises to 0.4 on hover." },
+      { "name": "panel-soft", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Resting cards." },
+      { "name": "evidence-glow", "value": "0 0 0 4px rgba(251,191,36,0.18), 0 0 18px rgba(217,119,6,0.55)", "purpose": "Citation highlight in the PDF viewer." }
+    ],
+    "motion": [
+      { "name": "ease-out-smooth", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Panel entrances and page transitions." },
+      { "name": "duration-ui", "value": "200ms", "purpose": "Hover and press state changes." },
+      { "name": "duration-enter", "value": "400ms", "purpose": "Panel and route entrances." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action with the brand gradient and violet glow.",
+      "html": "<button class=\"ds-btn-primary\">Check</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:44px; padding:8px 20px; border:none; border-radius:1rem; color:#fff; font:500 14px Inter, system-ui, sans-serif; background-image:linear-gradient(135deg, hsl(258 90% 69%), hsl(189 94% 58%)); box-shadow:0 10px 15px -3px hsl(258 90% 69% / 0.25); transition:all 200ms; cursor:pointer; } .ds-btn-primary:hover { filter:brightness(1.1); box-shadow:0 10px 15px -3px hsl(258 90% 69% / 0.4); } .ds-btn-primary:focus-visible { outline:none; box-shadow:0 0 0 2px hsl(260 38% 5%), 0 0 0 4px hsl(258 90% 69%); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Glass button for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Back to site</button>",
+      "css": ".ds-btn-secondary { height:36px; padding:0 16px; border-radius:1rem; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); backdrop-filter:blur(24px); color:hsl(240 20% 97%); font:500 14px Inter, system-ui, sans-serif; transition:all 200ms; cursor:pointer; } .ds-btn-secondary:hover { background:rgba(255,255,255,0.08); } .ds-btn-secondary:focus-visible { outline:2px solid hsl(258 90% 69%); outline-offset:2px; }"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Step panel in /app with numbered header.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-step\">1</span><h2>Upload Contract</h2></div><p>Drag & drop a PDF here, or click to select</p></div>",
+      "css": ".ds-card { border-radius:1.25rem; border:1px solid hsl(258 25% 19%); background:hsl(258 32% 8%); color:hsl(240 20% 97%); padding:24px; font-family:Inter, system-ui, sans-serif; } .ds-card-head { display:flex; align-items:center; gap:8px; margin-bottom:16px; } .ds-card-head h2 { font-size:16px; font-weight:600; margin:0; } .ds-step { display:flex; width:24px; height:24px; align-items:center; justify-content:center; border-radius:6px; background:hsl(258 90% 69% / 0.1); color:hsl(258 90% 69%); font-size:12px; font-weight:700; } .ds-card p { font-size:14px; color:hsl(258 15% 66%); margin:0; }"
+    },
+    {
+      "name": "Source Chip",
+      "kind": "chip",
+      "refersTo": "chip-source",
+      "description": "Shows whether the classifier or the LLM produced the verdict.",
+      "html": "<span class=\"ds-chip\">Classifier · 97%</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; gap:4px; border-radius:9999px; border:1px solid rgba(16,185,129,0.3); padding:2px 8px; font:500 10px Inter, system-ui, sans-serif; color:#34d399; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Counsel",
+    "keyCharacteristics": [
+      "Dark-first, violet-black ink with a three-stop brand gradient.",
+      "Frosted glass for chrome (headers, toolbars, tabs) and premium panels.",
+      "Ambient life: slow morphing blobs and grain behind content.",
+      "Evidence always legible: text on near-opaque surfaces.",
+      "Semantic verdict colours (emerald / red / neutral) never replaced by brand hues."
+    ],
+    "rules": [
+      { "name": "The Verdict Owns Its Colour Rule", "body": "Emerald means Entailment and red means Contradiction. No decorative use of either, and never recolour a verdict with the brand gradient.", "section": "colors" },
+      { "name": "The Gradient Is A Light Source Rule", "body": "The brand gradient appears as glow, fills, and the primary CTA, and on a single emphasised word in the display text at most. It is not a background for body text.", "section": "colors" },
+      { "name": "The Readable Glass Rule", "body": "Glass may frame and float panels, but any surface holding reasoning or clause text is at least ~85% opaque in dark and ~90% in light.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do default to dark and verify every change in light too.",
+      "Do keep reasoning and clause text on near-opaque surfaces.",
+      "Do use the brand gradient for the primary action and progress fills.",
+      "Do keep motion smooth and short (≤ 400ms for UI state changes)."
+    ],
+    "donts": [
+      "Don't use emerald or red decoratively.",
+      "Don't put body text directly on blobs, gradients, or low-opacity glass.",
+      "Don't add new typefaces; Inter carries everything.",
+      "Don't show accuracy, savings, or latency figures that the project has not measured."
+    ]
+  }
+}
